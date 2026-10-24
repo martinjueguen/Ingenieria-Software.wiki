@@ -1,7 +1,3 @@
-# Restricciones del sistema "Trotamundos"
- 
-Una restricción (*constraint*) es una decisión sobre la que el arquitecto tiene poco o ningún control. Las restricciones listadas acá surgen del enunciado del TPE y funcionan como drivers del proceso ADD (paso 1: revisión de inputs).
- 
 | ID | Restricción | Origen en el enunciado | Atributo de calidad relacionado |
 |----|-------------|------------------------|---------------------------------|
 | CON-1 | El sistema debe integrarse con sistemas de viajes de terceros (intercambios de aerolíneas, hoteles y rentadoras de autos) mediante APIs estándar, para obtener detalles de reservas, actualizaciones y cancelaciones. | Requerimientos funcionales (Integración con Terceros); Interoperabilidad | Interoperabilidad, Evolucionabilidad |
