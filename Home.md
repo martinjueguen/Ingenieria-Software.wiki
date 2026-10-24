@@ -1,3 +1,3 @@
-Welcome to the Ingenieria-Software wiki!
+Welcome
 
 
