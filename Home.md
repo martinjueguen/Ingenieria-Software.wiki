@@ -7,6 +7,6 @@
 > * Ignacio Scaminaci 
 > * Valentin Saffarano 
 
-## SISTEMA “TROTAMUNDOS”
+### Business Case
 Una nueva empresa emergente (startup) busca construir la próxima generación de un panel de gestión de viajes en línea para permitir a los viajeros ver todas sus reservas existentes organizadas por viaje, ya sea a través de la web o desde su dispositivo móvil. El objetivo es ofrecer un único punto de verdad para todos los arreglos de viaje (hoteles, autos, vuelos, trenes, autobuses) en una interfaz simple centrada en el viaje, mitigando la frustración de rastrear múltiples aplicaciones y bandejas de correo.
 
