@@ -122,6 +122,8 @@ El sistema procesa información personal; debe garantizar acceso seguro y autori
 
 Prever la integración futura de otros medios de transporte (trenes, autobuses, etc.), apoyándose en ADRs y contratos (spec-driven), con alta trazabilidad y facilidad para evaluaciones futuras.
 
+**Atributo de Calidad:** Modificabilidad
+
 ### M1 · Nuevo medio de transporte
 
 - **Fuente:** Propietario del producto / desarrollador.
