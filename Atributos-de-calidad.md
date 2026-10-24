@@ -2,7 +2,7 @@
 
 Las actualizaciones de viaje deben presentarse en la aplicación dentro de los 5 minutos posteriores a su generación por la fuente externa. El tiempo de respuesta desde la web debe ser de 800 ms. En plataformas móviles, el primer despliegue de contenido debe ocurrir en menos de 1.4 segundos.
 
-**Clasificación:** Rendimiento
+**Atributo de Calidad:** Rendimiento
 
 ### R1 · Propagación de actualizaciones
 
@@ -35,7 +35,7 @@ Las actualizaciones de viaje deben presentarse en la aplicación dentro de los 5
 
 Sistema global, accesible en todo momento, con un máximo de 5 minutos por mes de inactividad no planificada.
 
-**Clasificación:** Disponibilidad
+**Atributo de Calidad:** Disponibilidad
 
 ### D1 · Caída de una región
 
@@ -59,22 +59,22 @@ Sistema global, accesible en todo momento, con un máximo de 5 minutos por mes d
 
 Dimensionar para 15 millones de cuentas y 2 millones de usuarios activos semanales, con picos dramáticos ante eventos disruptivos masivos.
 
-**Clasificación:** Rendimiento
+**Atributo de Calidad:** Escalabilidad
 
-### R4 · Pico por disrupción masiva
+### E1 · Pico por disrupción masiva
 
-- **Fuente:** Viajeros afectados por una disrupción climática y sistemas externos que emiten cambios masivos.
-- **Estímulo:** Pico de consultas y actualizaciones simultáneas, 5 veces el pico semanal normal.
-- **Ambiente:** Carga máxima / sobrecarga.
+- **Fuente:** Usuarios finales concurrentes (2 millones de usuarios activos semanales con picos concentrados entre domingo-lunes y jueves-viernes, o alertas masivas por cancelaciones climáticas).
+- **Estímulo:** Aumento abrupto del tráfico de consultas concurrentes y peticiones de actualización (ej. un incremento del 300% sobre la tasa base de peticiones por segundo).
+- **Ambiente:** Picos estacionales de alta demanda o disrupciones climáticas masivas imprevistas.
 - **Artefacto:** Sistema completo (capa web/API, ingesta y base de datos).
-- **Respuesta:** Escala automáticamente y prioriza consulta de viajes y actualizaciones sobre funciones no críticas.
-- **Medida:** Se mantienen ≤ 800 ms en web y ≤ 5 min de propagación.
+- **Respuesta:** El sistema escala horizontalmente de forma elástica (auto-scaling de instancias y contenedores). Se distribuye la carga mediante balanceadores y políticas de encolamiento/caching.
+- **Medida:** El sistema sostiene el servicio para la base de 15 millones de cuentas registradas y los picos de 2 millones de usuarios activos semanales, manteniendo la tasa de error por debajo del 0.1% y sin degradar la latencia de respuesta web más allá de 1.5 segundos durante el pico.
 
 ## 4. Interoperabilidad
 
 Integración fluida con aerolíneas, hoteles y arrendadoras mediante APIs estándar, con proveedores de correo para escanear mensajes y con redes sociales para compartir itinerarios.
 
-**Clasificación:** Interoperabilidad
+**Atributo de Calidad:** Interoperabilidad
 
 ### I1 · Nuevo proveedor de viajes
 
@@ -96,9 +96,9 @@ Integración fluida con aerolíneas, hoteles y arrendadoras mediante APIs están
 
 ## 5. Seguridad y Privacidad
 
-El sistema procesa información personal; debe garantizar acceso seguro y autorizado a los correos y permitir compartir itinerarios de modo que solo las personas designadas puedan verlos.
+**Atributo de Calidad:** Seguridad
 
-**Clasificación:** Seguridad informática
+El sistema procesa información personal; debe garantizar acceso seguro y autorizado a los correos y permitir compartir itinerarios de modo que solo las personas designadas puedan verlos.
 
 ### S1 · Acceso indebido a itinerarios compartidos
 
@@ -122,8 +122,6 @@ El sistema procesa información personal; debe garantizar acceso seguro y autori
 
 Prever la integración futura de otros medios de transporte (trenes, autobuses, etc.), apoyándose en ADRs y contratos (spec-driven), con alta trazabilidad y facilidad para evaluaciones futuras.
 
-**Clasificación:** Mantenibilidad
-
 ### M1 · Nuevo medio de transporte
 
 - **Fuente:** Propietario del producto / desarrollador.
@@ -137,7 +135,7 @@ Prever la integración futura de otros medios de transporte (trenes, autobuses, 
 
 Interfaz rica que aproveche capacidades nativas como el GPS en móviles, y sistema preparado arquitectónicamente para operar en el mercado internacional (multirregión).
 
-**Clasificación:** Usabilidad
+**Atributo de Calidad:** Usabilidad
 
 ### U1 · Interfaz móvil con GPS
 
@@ -148,13 +146,11 @@ Interfaz rica que aproveche capacidades nativas como el GPS en móviles, y siste
 - **Respuesta:** Usa el GPS para mostrar el próximo tramo con la distancia o ruta hasta el punto, anticipando lo que necesita.
 - **Medida:** Información accesible en ≤ 2 toques y ≤ 10 segundos, y 90 % de los usuarios nuevos completa la tarea sin ayuda.
 
-**Clasificación:** Modificabilidad
-
 ### M2 · Nueva región o idioma
 
-- **Fuente:** Stakeholder del negocio.
-- **Estímulo:** Directiva de agregar un nuevo idioma y mercado (moneda, formatos de fecha, normativa de datos).
-- **Ambiente:** Tiempo de configuración y despliegue.
+- **Fuente:** Usuario final operando desde una región internacional con idioma, moneda y formatos horarios locales.
+- **Estímulo:** El usuario cambia la configuración de localización o accede desde una nueva región geográfica.
+- **Ambiente:** Tiempo de ejecución (runtime).
 - **Artefacto:** Interfaz de usuario, recursos de localización y despliegue regional.
-- **Respuesta:** Se incorporan recursos de localización externos y se despliega la nueva región sin cambiar el núcleo.
+- **Respuesta:** La interfaz adapta instantáneamente todos los textos, conversiones de husos horarios locales y representación de costos en la moneda seleccionada, manteniendo la consistencia de los datos originales del proveedor.
 - **Medida:** ≤ 1 semana, 0 líneas del código del núcleo modificadas y 0 defectos introducidos.
