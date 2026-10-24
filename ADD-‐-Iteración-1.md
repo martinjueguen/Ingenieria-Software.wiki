@@ -8,4 +8,4 @@ Nos encontramos en un contexto greenfield de dominio maduro, en el que considera
 En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos la mayoría de los drivers antes descriptos.
 
 - Paso 3: 
-Dado que nos encontramos desarrollando un sistema greenfield, vamos a refinar el sistema completo (ver Imagenes/Diagrama_contexto.jpg)
+Dado que nos encontramos desarrollando un sistema greenfield, vamos a refinar el sistema completo ([ver] (https://github.com/martinjueguen/Ingenieria-Software/blob/Trabajo-Final/Imagenes/Diagrama_contexto.jpg))
