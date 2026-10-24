@@ -1,5 +1,3 @@
-Las actualizaciones de viaje deben presentarse en la aplicación dentro de los 5 minutos posteriores a su generación por la fuente externa. El tiempo de respuesta desde la web debe ser de 800 ms. En plataformas móviles, el primer despliegue de contenido debe ocurrir en menos de 1.4 segundos.
-
 ## 1. Rendimiento y Latencia
 
 Las actualizaciones de viaje deben presentarse en la aplicación dentro de los 5 minutos posteriores a su generación por la fuente externa. El tiempo de respuesta desde la web debe ser de 800 ms. En plataformas móviles, el primer despliegue de contenido debe ocurrir en menos de 1.4 segundos.
