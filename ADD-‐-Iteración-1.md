@@ -1,4 +1,11 @@
+- Paso 1: Analisis de los inputs del sistema
+Nos encontramos en un contexto greenfield de dominio maduro, en el que consideraremos que nuestros drivers serán los descriptos en la wiki, visitando:  
+[[Atributos de Calidad]]  
+[[Requerimientos Funcionales]]  
+[[Restricciones]]
+
 - Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
+En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos la mayoría de los drivers antes descriptos.
 
-Nos encontramos en un contexto greenfield, por lo tanto, en esta iteración vamos a definir la arquitecura inicial del sistema, y vamos a atacar la mayoría de los drivers.
-
+- Paso 3: 
+Dado que nos encontramos desarrollando un sistema greenfield, vamos a refinar el sistema completo (adjunto [digrama de contexto](/Imagenes/Diagrama_contexto.jpg))
