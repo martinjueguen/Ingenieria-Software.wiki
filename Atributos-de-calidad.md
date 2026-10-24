@@ -148,7 +148,7 @@ Interfaz rica que aproveche capacidades nativas como el GPS en móviles, y siste
 - **Respuesta:** Usa el GPS para mostrar el próximo tramo con la distancia o ruta hasta el punto, anticipando lo que necesita.
 - **Medida:** Información accesible en ≤ 2 toques y ≤ 10 segundos, y 90 % de los usuarios nuevos completa la tarea sin ayuda.
 
-### M2 · Nueva región o idioma
+### U2 · Nueva región o idioma
 
 - **Fuente:** Usuario final operando desde una región internacional con idioma, moneda y formatos horarios locales.
 - **Estímulo:** El usuario cambia la configuración de localización o accede desde una nueva región geográfica.
