@@ -7,7 +7,7 @@ Las actualizaciones de viaje deben presentarse en la aplicación dentro de los 5
 ### R1 · Propagación de actualizaciones
 
 - **Fuente:** Sistema externo (aerolínea, hotel o arrendadora) que genera el cambio.
-- **Estímulo:** Evento esporádico de actualización de una reserva (ej. cancelación o cambio de puerta).
+- **Estímulo:** Evento de actualización de una reserva (ej. cancelación o cambio de puerta).
 - **Ambiente:** Operación normal.
 - **Artefacto:** Pipeline de ingesta de actualizaciones y vista del viaje en la app.
 - **Respuesta:** Recibe, normaliza, persiste y muestra la actualización en el viaje.
@@ -25,7 +25,7 @@ Las actualizaciones de viaje deben presentarse en la aplicación dentro de los 5
 ### R3 · Primer despliegue en móvil
 
 - **Fuente:** Viajero desde la app móvil.
-- **Estímulo:** Apertura de la app (carga inicial).
+- **Estímulo:** Apertura de la app.
 - **Ambiente:** Operación normal, red móvil 4G.
 - **Artefacto:** App móvil y API de resumen de viajes.
 - **Respuesta:** Muestra el primer contenido útil (resumen del próximo viaje).
@@ -67,7 +67,7 @@ Dimensionar para 15 millones de cuentas y 2 millones de usuarios activos semanal
 - **Estímulo:** Aumento abrupto del tráfico de consultas concurrentes y peticiones de actualización (ej. un incremento del 300% sobre la tasa base de peticiones por segundo).
 - **Ambiente:** Picos estacionales de alta demanda o disrupciones climáticas masivas imprevistas.
 - **Artefacto:** Sistema completo (capa web/API, ingesta y base de datos).
-- **Respuesta:** El sistema escala horizontalmente de forma elástica (auto-scaling de instancias y contenedores). Se distribuye la carga mediante balanceadores y políticas de encolamiento/caching.
+- **Respuesta:** El sistema escala horizontalmente de forma elástica. Se distribuye la carga mediante balanceadores y políticas de encolamiento/caching.
 - **Medida:** El sistema sostiene el servicio para la base de 15 millones de cuentas registradas y los picos de 2 millones de usuarios activos semanales, manteniendo la tasa de error por debajo del 0.1% y sin degradar la latencia de respuesta web más allá de 1.5 segundos durante el pico.
 
 ## 4. Interoperabilidad
@@ -103,7 +103,7 @@ El sistema procesa información personal; debe garantizar acceso seguro y autori
 ### S1 · Acceso indebido a itinerarios compartidos
 
 - **Fuente:** Usuario autenticado no designado o atacante externo.
-- **Estímulo:** Intento no autorizado de ver un itinerario compartido (ej. manipulando un identificador o enlace).
+- **Estímulo:** Intento no autorizado de ver un itinerario compartido.
 - **Ambiente:** Operación en línea, sistema plenamente operativo.
 - **Artefacto:** Servicio de compartición y datos de itinerarios.
 - **Respuesta:** Autentica al actor, valida su autorización contra las personas designadas por el dueño, deniega el acceso y lo registra en la auditoría.
@@ -135,7 +135,7 @@ Prever la integración futura de otros medios de transporte (trenes, autobuses, 
 
 ## 7. Usabilidad e Internacionalización
 
-Interfaz rica que aproveche capacidades nativas como el GPS en móviles, y sistema preparado arquitectónicamente para operar en el mercado internacional (multirregión).
+Interfaz rica que aproveche capacidades nativas como el GPS en móviles, y sistema preparado arquitectónicamente para operar en el mercado internacional (multiregión).
 
 **Atributo de Calidad:** Usabilidad
 
@@ -152,7 +152,7 @@ Interfaz rica que aproveche capacidades nativas como el GPS en móviles, y siste
 
 - **Fuente:** Usuario final operando desde una región internacional con idioma, moneda y formatos horarios locales.
 - **Estímulo:** El usuario cambia la configuración de localización o accede desde una nueva región geográfica.
-- **Ambiente:** Tiempo de ejecución (runtime).
+- **Ambiente:** Tiempo de ejecución.
 - **Artefacto:** Interfaz de usuario, recursos de localización y despliegue regional.
 - **Respuesta:** La interfaz adapta instantáneamente todos los textos, conversiones de husos horarios locales y representación de costos en la moneda seleccionada, manteniendo la consistencia de los datos originales del proveedor.
 - **Medida:** ≤ 1 semana, 0 líneas del código del núcleo modificadas y 0 defectos introducidos.
