@@ -18,17 +18,17 @@ Dado que nos encontramos desarrollando un sistema greenfield, vamos a refinar el
 - Paso 4: Vamos a analizar los siguientes alternativas para diseño:
 
 Alternativa 1:  
-Cliente-Servidor monolito:  Desarrollariamos la logica del sistema principalmente en la parte del servidor, en la capa de logica de negocio, esta conectaria con las distintas APIs y base de datos, en una unica unidad desplegable, la cual le permitiria a los clientes conectarse.  
+Cliente-Servidor monolito:  Desarrollaríamos la logica del sistema principalmente en la parte del servidor, en la capa de lógica de negocio, esta conectaría con las distintas APIs y bases de datos, en una única unidad desplegable, la cual le permitiria a los clientes conectarse.  
 
 Alternativa 2: 
 Cliente-servidor distribuido + eventos:  los clientes (web/mobile) consumen servicios centralizados, pero los procesos internos (ingesta de Emails, notificaciones de vuelo, analitica) no se comunican de forma sincronica bloqueante, si no a traves de eventos asincronicos.  
 
-Descartamos la alternativa 1 debido a que no cumple con los atributos de calidad mas criticos:  
-falla en la disponibilidad ya que tiene un unico punto de falla por lo tanto en caso de un error critico se puede congelar todo el servidor y se caeeria el servicio.  
-ineficiencia en la escalabilidad ante picos de trafico, un monolito solo se puede escalar de forma "todo o nada". si se multiplica el volumen de correos de confirmacion recibidos habria que replicar instancias completas del monolito, lo que es muy caro.  
+Descartamos la alternativa 1 debido a que no cumple con los atributos de calidad mas cíticos:  
+Falla en la disponibilidad ya que tiene un unico punto de falla por lo tanto en caso de un error critico se puede congelar todo el servidor y se caeeria el servicio.  
+Ineficiencia en la escalabilidad ante picos de trafico, un monolito solo se puede escalar de forma "todo o nada". si se multiplica el volumen de correos de confirmacion recibidos habria que replicar instancias completas del monolito, lo que es muy caro.  
 baja interoperabilidad, un monolito acopla fuertemente las dependencias internas, cada cambio en la API de un tercero obligaria a reedesplegar la aplicacion completa.  
 
-Tomamos la alternativa 2, ya que esta divide el problema en dos capas, cliente-servidor que permite aislar la logica de interfaz de ususario y garantizar respuestas inmediatas para operaciones sincronas. detras del servidor, se implementa una arquitectura de eventos, ya que asi los componentes no se comunican de forma bloqueante, se comunican publicando y consumiendo eventos a travez de un bus de mensajes asincronos.  
-Garantiza la latencia exigida, Cuando un usuario abre la aplicación para ver su viaje, el cliente consulta directamente al servidor (Cliente-Servidor) y recibe los datos precomputados en milisegundos, Las tareas pesadas y lentas —como escanear la casilla de correo o consultar la disponibilidad en la API de una aerolínea— no bloquean al cliente, se procesan de forma asincrónica mediante eventos en segundo plano.  
+Tomamos la alternativa 2, ya que esta divide el problema en dos capas, cliente-servidor que permite aislar la logica de interfaz de ususario y garantizar respuestas inmediatas para operaciones sincronas. Detras del servidor, se implementa una arquitectura de eventos, ya que de esta forma los componentes no se comunican de forma bloqueante, se comunican publicando y consumiendo eventos a travez de un bus de mensajes asincronos.  
+Garantiza la latencia exigida; cuando un usuario abre la aplicación para ver su viaje, el cliente consulta directamente al servidor (Cliente-Servidor) y recibe los datos precomputados en milisegundos, Las tareas pesadas y lentas, como escanear la casilla de correo o consultar la disponibilidad en la API de una aerolínea, no bloquean al cliente, se procesan de forma asincrónica mediante eventos en segundo plano.  
 Asegura la Disponibilidad,  Si el servidor de una cadena hotelera o de una aerolínea externa cae o responde con demora, el evento queda retenido en el bus de mensajería para reintentarse automáticamente cuando el proveedor se recupere.  
 Alta Interoperabilidad y Evolucionabilidad, El sistema debe integrarse con emails, proveedores de viajes, redes sociales y permitir la incorporación futura de nuevos medios de transporte. Al usar eventos y contratos bien definidos, agregar una nueva integración no requiere modificar la aplicación cliente ni reiniciar el backend, simplemente se añade un nuevo servicio consumidor que escucha los eventos del sistema.  
