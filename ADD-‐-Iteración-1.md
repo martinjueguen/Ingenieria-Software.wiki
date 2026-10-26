@@ -6,6 +6,10 @@ Nos encontramos en un contexto greenfield de dominio maduro, en el que considera
 
 - Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
 En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos la mayoría de los drivers antes descriptos.
+Para elegir la aquitectura de referencia o estructura general del sistema vamos a centrarnos en cumplir los requerimientos funcionales de mayor prioridad, los cuales son:  
+.
+.
+.
 
 - Paso 3: 
 Dado que nos encontramos desarrollando un sistema greenfield, vamos a refinar el sistema completo
