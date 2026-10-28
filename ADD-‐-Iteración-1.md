@@ -4,6 +4,7 @@ Nos encontramos en un contexto greenfield de dominio maduro, en el que considera
 [[Atributos de Calidad]]  
 [[Requerimientos Funcionales]]  
 [[Restricciones]]
+[[ArbolDeUtilidad]]
 
 # Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
 En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos la mayoría de los drivers antes descriptos.
@@ -12,10 +13,17 @@ Para elegir la aquitectura de referencia o estructura general del sistema vamos 
 - QA-R1: Frescura de datos (H,H)
 - QA-D1: Falla de infraestructura (H,H)
 - QA-E1: Carga pico (H,H)
-- QA-S2: Acceso al correo (H, H)
-- 
--
--
+- QA-S2: Acceso al correo (H,H)
+- QA-R2: Tiempo de respuestas web (H,M)
+- QA-D2: Falla de proveedor externo (H,M)
+- QA-I1: Proveedores de viajes (H,M)
+- QA-S1: Autorizacion de itinerariós (H,M)
+- QA-M1: Nuevos medios de transporte (H,M)
+
+*(Importancia para el negocio, Dificultad de implementacion)  
+*H=High (alta)  
+*M=Medium (media)  
+*L=low (baja)  
 
 # Paso 3: Elección de elemento/s a refinar
 
