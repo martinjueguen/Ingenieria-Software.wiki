@@ -1,11 +1,3 @@
-# Paso 1: Análisis de los inputs del sistema
-
-Nos encontramos en un contexto greenfield de dominio maduro, en el que consideraremos que nuestros drivers serán los descriptos en la wiki, visitando:  
-[[Atributos de Calidad]]  
-[[Requerimientos Funcionales]]  
-[[Restricciones y Concerns]]  
-[[ArbolDeUtilidad]]
-
 # Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
 En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos el driver CRN-1 (Definición de la estructura del sistema).
 Para elegir la aquitectura de referencia o estructura general del sistema vamos a tener en cuenta principalmente los atributos de calidad con mayor prioridad:
