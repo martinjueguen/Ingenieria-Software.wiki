@@ -89,3 +89,140 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 
 [Diagrama de modulos](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-modulos)  
 <img width="99" height="152" alt="Diagrama_de_modulos_iteracion_1" src="https://github.com/user-attachments/assets/06e6493d-1eae-4426-8af8-1f6174211439" />
+
+## Asignación de responsabilidades
+
+### Capa 1: Cliente
+
+**Interfaz web**
+- Proporcionar la interfaz para que los usuarios consulten y administren sus viajes y reservas.
+- Permitir la consulta del itinerario y la gestión manual de las reservas.
+- Enviar solicitudes al backend y presentar las respuestas recibidas.
+- Mostrar las actualizaciones de los viajes disponibles en el sistema.
+
+**Aplicación móvil**
+- Proporcionar acceso a las funcionalidades principales de Trotamundos desde dispositivos móviles.
+- Permitir consultar y administrar los viajes y sus reservas.
+- Comunicarse con el backend mediante la API.
+- Adaptar la presentación y la interacción a las capacidades y características de los dispositivos móviles.
+
+### Capa 2: Servidor de aplicaciones
+
+**Seguridad y control de acceso**
+- Verificar la identidad del usuario antes de permitirle acceder a las funcionalidades protegidas.
+- Controlar los permisos necesarios para consultar y modificar la información de cada usuario.
+- Proteger la información personal y el acceso a los correos electrónicos vinculados.
+- Garantizar que los itinerarios compartidos solo puedan ser consultados por las personas autorizadas.
+
+**API / Acceso al sistema**
+- Actuar como punto de entrada para las solicitudes provenientes de la interfaz web y la aplicación móvil.
+- Recibir las solicitudes, validar su estructura y derivarlas a los módulos correspondientes.
+- Coordinar el acceso a las funcionalidades de gestión de viajes y reservas.
+- Devolver las respuestas al cliente y evitar que las interfaces dependan directamente de la implementación interna del backend.
+
+**Gestión de viajes y reservas**
+- Implementar la lógica de negocio relacionada con los viajes y las reservas.
+- Permitir crear, consultar, actualizar y eliminar reservas manualmente.
+- Organizar los distintos elementos de viaje dentro de itinerarios.
+- Incorporar las actualizaciones de reservas recibidas desde los proveedores externos.
+- Gestionar el ciclo de vida de los viajes, archivando o retirando de la vista principal aquellos que hayan finalizado.
+- Mantener la información necesaria para que los usuarios consulten sus itinerarios actualizados.
+
+**Integración con servicios externos**
+- Encapsular la comunicación con proveedores de correo electrónico, aerolíneas, hoteles, empresas de alquiler de vehículos y otros servicios turísticos.
+- Consumir las APIs externas para obtener información sobre reservas, modificaciones y cancelaciones.
+- Facilitar la integración con la agencia de viajes preferida del usuario para resolver problemas relacionados con sus viajes.
+- Permitir la integración con redes sociales para compartir itinerarios, respetando los permisos establecidos.
+- Transformar las respuestas de los proveedores a formatos internos que puedan ser utilizados por el resto del sistema.
+- Reducir el acoplamiento con las particularidades de cada proveedor, facilitando la incorporación futura de nuevos servicios y medios de transporte.
+
+**Procesamiento asíncrono**
+- Ejecutar en segundo plano las tareas que no necesitan completarse durante una solicitud del usuario.
+- Procesar los correos electrónicos recibidos para identificar información relacionada con viajes y reservas.
+- Coordinar el procesamiento de actualizaciones provenientes de fuentes externas.
+- Aplicar las modificaciones correspondientes a los viajes y las reservas almacenados.
+- Ejecutar tareas periódicas, como la revisión del ciclo de vida de los viajes y el archivado de aquellos que hayan finalizado.
+- Realizar trabajos de procesamiento intensivo y analítica sin bloquear directamente las solicitudes interactivas.
+- Gestionar los fallos temporales mediante mecanismos de reintento y colaborar con la infraestructura de mensajería para procesar los eventos pendientes.
+
+### Capa 3: Datos
+
+**Comunicación con almacenamiento**
+- Proporcionar un punto de acceso a los datos persistidos del sistema.
+- Ejecutar las operaciones de lectura y escritura solicitadas por los módulos de negocio y los procesos en segundo plano.
+- Encapsular los detalles de acceso a la base de datos, evitando que los módulos dependan directamente de su implementación.
+- Facilitar que la gestión de viajes y el procesamiento asíncrono compartan el acceso controlado a la información persistida.
+
+**Base de datos**
+- Persistir la información operativa necesaria para el funcionamiento de Trotamundos, incluyendo usuarios, viajes y reservas.
+- Mantener la información utilizada para reconstruir y consultar los itinerarios.
+- Conservar los datos necesarios para aplicar las modificaciones realizadas por los usuarios y las actualizaciones recibidas desde los proveedores.
+- Servir como fuente de información persistente para las consultas realizadas desde las interfaces y para los procesos internos.
+
+### Sistemas externos
+
+**Proveedores externos de correo, servicios turísticos y redes sociales**
+- Proporcionar información externa relacionada con los viajes de los usuarios.
+- Permitir consultar actualizaciones, modificaciones y cancelaciones mediante las APIs disponibles.
+- Facilitar la obtención de información sobre reservas a partir de los correos electrónicos.
+- Permitir las interacciones previstas con las agencias de viajes y las redes sociales.
+
+## Vista de componentes y conectores
+
+**Usuario**
+- Interactuar con Trotamundos a través de la interfaz web o la aplicación móvil.
+- Iniciar consultas y operaciones sobre sus viajes y reservas.
+
+**Web / Aplicación móvil**
+- Presentar las funcionalidades del sistema al usuario.
+- Enviar solicitudes al servidor de aplicaciones y mostrar las respuestas recibidas.
+
+**Servidor de aplicaciones**
+- Recibir y atender las solicitudes de los clientes.
+- Coordinar la validación de acceso y la ejecución de la lógica de negocio.
+- Realizar operaciones de lectura y escritura a través del componente de comunicación con almacenamiento.
+- Publicar eventos cuando determinadas operaciones requieren procesamiento adicional en segundo plano.
+
+**Integraciones externas**
+- Comunicarse con los proveedores externos mediante sus APIs.
+- Obtener información sobre reservas y sus actualizaciones.
+- Adaptar los datos recibidos y publicar eventos para que puedan ser procesados por otros componentes.
+
+**Proveedores externos**
+- Proporcionar las APIs y los servicios de terceros utilizados por Trotamundos, como proveedores turísticos y servicios de correo electrónico.
+- Responder a las consultas e integraciones realizadas por el sistema.
+
+**Bus de eventos**
+- Recibir los eventos publicados por el servidor de aplicaciones y los componentes de integración.
+- Desacoplar a los componentes que generan eventos de aquellos que deben procesarlos.
+- Entregar los mensajes a los consumidores correspondientes sin requerir una comunicación síncrona entre ellos.
+- Proporcionar persistencia de mensajes y mecanismos de reintento para contribuir a la tolerancia a fallos y evitar la pérdida de trabajo pendiente.
+
+**Procesamiento en segundo plano**
+- Consumir los mensajes recibidos desde el bus de eventos.
+- Ejecutar las tareas asíncronas derivadas de las operaciones del sistema y de las actualizaciones externas.
+- Procesar la información para actualizar las reservas y los itinerarios.
+- Realizar trabajos que requieren más tiempo o recursos sin bloquear al servidor de aplicaciones.
+- Acceder a la información persistida para consultar o aplicar las modificaciones correspondientes.
+
+**Comunicación con almacenamiento**
+- Actuar como intermediario entre los componentes de la aplicación y la base de datos.
+- Ejecutar las operaciones de lectura y escritura necesarias para la gestión y actualización de los datos.
+
+**Base de datos**
+- Almacenar de forma persistente los datos operativos.
+- Proporcionar los datos solicitados a través del componente de comunicación con almacenamiento.
+
+## Conectores y comunicación entre componentes
+
+Los principales mecanismos de comunicación representados en la vista son los siguientes:
+
+| Conector | Responsabilidad |
+|---|---|
+| **Solicitudes y respuestas** | Comunicar la interfaz web o móvil con el servidor de aplicaciones mediante un intercambio directo de solicitudes y respuestas. |
+| **APIs externas** | Permitir la comunicación entre el componente de integraciones externas y los proveedores de terceros. |
+| **Publicación de eventos** | Permitir que el servidor de aplicaciones comunique operaciones que requieren procesamiento posterior. |
+| **Eventos hacia el bus** | Permitir que las integraciones externas publiquen información que debe ser procesada por otros componentes. |
+| **Mensajes asíncronos** | Transportar los eventos desde el bus hasta el componente de procesamiento en segundo plano, sin bloquear al productor mientras se ejecuta el trabajo. |
+| **Lectura y escritura** | Permitir que el servidor de aplicaciones y el procesamiento en segundo plano accedan a los datos mediante el componente de comunicación con almacenamiento. |
+| **Acceso a la base de datos** | Conectar el componente de comunicación con almacenamiento con la base de datos para persistir y recuperar la información. |
