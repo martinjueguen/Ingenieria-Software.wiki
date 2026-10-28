@@ -27,7 +27,7 @@ Para elegir la aquitectura de referencia o estructura general del sistema vamos 
 # Paso 3: Elección de elemento/s a refinar
 
 Dado que nos encontramos desarrollando un sistema greenfield, vamos a refinar el sistema completo
-(https://github.com/martinjueguen/Ingenieria-Software/blob/Trabajo-Final/Imagenes/Diagrama_contexto.jpg)
+[[DiagramaDeContexto]]
 
 # Paso 4: Elección de uno o mas conceptos de diseño para satisfacer los drivers seleccionados
 
