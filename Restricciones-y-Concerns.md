@@ -9,3 +9,5 @@
 **CON-5:** El sistema debe ser accesible tanto desde la web como desde dispositivos móviles, con una interfaz rica que aproveche capacidades nativas como el GPS.
  
 **CON-6:** El sistema debe estar preparado para operar en el mercado internacional (multirregión) y ser accesible globalmente.
+
+**CRN-1:** Definir la estructura general del sistema.
