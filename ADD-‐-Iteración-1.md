@@ -80,3 +80,14 @@ Esta elección favorece el cumplimiento de los principales atributos de calidad:
 
 <img width="99" height="152" alt="Diagrama_de_modulos_iteracion_1" src="https://github.com/user-attachments/assets/06e6493d-1eae-4426-8af8-1f6174211439" />
 
+# Paso 5: Instanciar elementos arquitectónicos, asignar responsabilidades y definir interfaces
+Las decisiones de diseño consideradas y adoptadas durante esta iteración se resumen en la siguiente tabla:  
+| Decisión de diseño y ubicación | Justificación |
+|---|---|
+| **Separar los clientes web y móvil del backend.** | Permite separar las interfaces de usuario de la lógica de negocio y evolucionar cada cliente de manera independiente. Además, facilita optimizar los tiempos de respuesta requeridos para las plataformas web y móvil. |
+| **Crear un módulo de gestión de viajes y reservas.**| Centraliza las operaciones de creación, modificación, eliminación y consulta de viajes y reservas, evitando duplicar lógica. También facilita incorporar nuevos medios de transporte, favoreciendo la mantenibilidad y la evolucionabilidad. |
+| **Incorporar un sistema de mensajería con procesamiento asíncrono.**| Permite ejecutar en segundo plano tareas como el procesamiento de correos y las actualizaciones de reservas, evitando que bloqueen las solicitudes de los usuarios. La persistencia de eventos y los mecanismos de reintento contribuyen a la disponibilidad y al cumplimiento del límite de actualización. |
+| **Crear un módulo de integración con proveedores externos.**| Encapsula la comunicación con proveedores de correo, aerolíneas, hoteles y otros servicios mediante adaptadores específicos. Esto reduce el acoplamiento con las APIs externas y facilita incorporar nuevos proveedores, favoreciendo la interoperabilidad y la evolucionabilidad. |
+| **Separar el procesamiento analítico de la persistencia operativa.**| Las consultas analíticas pueden consumir muchos recursos y perjudicar las operaciones habituales. Separar ambos tipos de procesamiento permite ejecutar análisis de tendencias, destinos y cancelaciones sin interferir directamente con la gestión de los viajes, favoreciendo el rendimiento y la escalabilidad. |
+| **Incorporar mecanismos de autenticación y autorización.**| Permite controlar el acceso a la información personal, proteger las cuentas de correo conectadas y garantizar que únicamente las personas autorizadas puedan consultar itinerarios compartidos. Esta decisión responde a los requerimientos de seguridad y privacidad. |
+
