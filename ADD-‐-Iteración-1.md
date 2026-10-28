@@ -9,6 +9,9 @@ Nos encontramos en un contexto greenfield de dominio maduro, en el que considera
 En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos la mayoría de los drivers antes descriptos.
 Para elegir la aquitectura de referencia o estructura general del sistema vamos a tener en cuenta principalmente los atributos de calidad con mayor prioridad:
 
+<img width="1647" height="1429" alt="arbol-de-utilidad-trotamundos" src="https://github.com/user-attachments/assets/c83d9b69-3424-4140-b43c-47a38c0eb530" />
+
+
 - 
 -
 -
