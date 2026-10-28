@@ -1,10 +1,9 @@
 ## Diagrama de modulos: 
 
-<img width="3608" height="350" alt="mermaid-diagram (3)" src="https://github.com/user-attachments/assets/823fb3e8-fd46-45ec-b7eb-169f5c46eb2c" /><br>
+<img width="1398" height="1622" alt="mermaid-diagram (4)" src="https://github.com/user-attachments/assets/ae4a0c41-3e2b-40ce-9c0b-42fdbf31323d" />
 
-### Este diagrama se divide en dos partes principales:  
-El cliente, que incluye la interfaz web y la aplicación móvil para que los usuarios consulten y gestionen sus viajes, y el servidor, que contiene la API para atender las solicitudes, el módulo de gestión de viajes y reservas, la integración con servicios externos, el procesamiento asincrónico de tareas en segundo plano, la persistencia de datos y la seguridad y el control de acceso.  
-Además, el servidor se comunica con proveedores turísticos, servicios de correo electrónico y redes sociales para obtener información y actualizar las reservas.
+
+### La arquitectura se organiza en tres capas: el cliente, que proporciona las interfaces web y móvil; el servidor de aplicaciones, que concentra la lógica de negocio, las integraciones, la seguridad y el procesamiento asincrónico; y la capa de datos, que almacena la información en una base de datos independiente. El servidor se comunica con los servicios externos mediante APIs y con la base de datos mediante operaciones de lectura y escritura.
 
 ---
 
