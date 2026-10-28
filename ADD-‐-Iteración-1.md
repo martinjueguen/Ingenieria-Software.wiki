@@ -87,5 +87,5 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 
 # Paso 6: Vistas e instanciación de elementos y responsabilidades
 
-[[Diagrama de modulos]]
+[[ADD - Iteración - 1 - Diagramas]](Diagrama de modulos:)
 <img width="99" height="152" alt="Diagrama_de_modulos_iteracion_1" src="https://github.com/user-attachments/assets/06e6493d-1eae-4426-8af8-1f6174211439" />
