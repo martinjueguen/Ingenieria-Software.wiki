@@ -8,10 +8,6 @@ Nos encontramos en un contexto greenfield de dominio maduro, en el que considera
 # Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
 En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos la mayoría de los drivers antes descriptos.
 Para elegir la aquitectura de referencia o estructura general del sistema vamos a tener en cuenta principalmente los atributos de calidad con mayor prioridad:
-
-<img width="1647" height="1429" alt="arbol-de-utilidad-trotamundos" src="https://github.com/user-attachments/assets/c83d9b69-3424-4140-b43c-47a38c0eb530" />
-
-
 - 
 -
 -
@@ -27,23 +23,59 @@ Dado que nos encontramos desarrollando un sistema greenfield, vamos a refinar el
 
 # Paso 4: Elección de uno o mas conceptos de diseño para satisfacer los drivers seleccionados
 
-### Alternativa 1: Arquitectura cliente-servidor monolítica
+## Alternativa 1: Arquitectura cliente-servidor monolítica
 
-Los clientes web y móviles se comunicarían con un único backend, que concentraría la lógica de negocio, el procesamiento de correos y las integraciones con las APIs de terceros. Todos estos módulos formarían parte de una única unidad desplegable.  
+Los clientes web y móviles se comunicarían con un único backend que concentraría la lógica de negocio, el procesamiento de correos electrónicos y las integraciones con las APIs de terceros. Todos estos módulos formarían parte de una única unidad desplegable.
 
-### Alternativa 2: Arquitectura cliente-servidor con procesamiento asíncrono orientado a eventos
+### Pros
 
-Los clientes (web/mobile) consumen servicios centralizados, pero los procesos internos (ingesta de Emails, notificaciones de vuelo, analitica) no se comunican de forma sincronica bloqueante, si no a traves de eventos asincronicos.  
+- **Simplicidad:** es una arquitectura más sencilla de desarrollar, probar y desplegar, ya que los componentes forman parte de una misma aplicación.
+- **Facilidad de comunicación:** los módulos pueden comunicarse directamente dentro del backend, sin necesidad de implementar un sistema de mensajería.
+- **Consistencia de los datos:** es más sencillo coordinar las operaciones que modifican las reservas y los itinerarios dentro de una misma aplicación.
 
-Descartamos la alternativa 1 debido a que, a pesar de que es más sencilla de desarrollar y desplegar inicialmente, no cumple con los atributos de calidad mas cíticos para el sistema:  
-Falla en la disponibilidad ya que tiene un unico punto de falla por lo tanto en caso de un error critico se puede congelar todo el servidor y se caeeria el servicio.  
-Ineficiencia en la escalabilidad ante picos de trafico, un monolito solo se puede escalar de forma "todo o nada". Si se multiplica el volumen de correos de confirmación recibidos habría que replicar instancias completas del monolito, lo que es muy caro.  
-Baja interoperabilidad, un monolito acopla fuertemente las dependencias internas, cada cambio en la API de un tercero obligaria a reedesplegar la aplicación completa.  
+### Contras
 
-Tomamos la alternativa 2, ya que esta divide el problema en dos, cliente-servidor que permite aislar la lógica de interfaz de ususario y garantizar respuestas inmediatas para operaciones sincronas. Detras del servidor, se implementa una arquitectura de eventos, ya que de esta forma los componentes no se comunican de forma bloqueante, se comunican publicando y consumiendo eventos a travez de un bus de mensajes asincronos.  
-Garantiza la latencia exigida: cuando un usuario abre la aplicación para ver su viaje, el cliente consulta directamente al servidor (Cliente-Servidor) y recibe los datos precomputados en milisegundos, Las tareas pesadas y lentas, como escanear la casilla de correo o consultar la disponibilidad en la API de una aerolínea, no bloquean al cliente, se procesan de forma asincrónica mediante eventos en segundo plano.  
-Asegura la Disponibilidad,  si el servidor de una cadena hotelera o de una aerolínea externa cae o responde con demora, el evento queda retenido en el bus de mensajería para reintentarse automáticamente cuando el proveedor se recupere.  
-Alta interoperabilidad y evolucionabilidad, sl sistema debe integrarse con emails, proveedores de viajes, redes sociales y permitir la incorporación futura de nuevos medios de transporte. Al usar eventos y contratos bien definidos, agregar una nueva integración no requiere modificar la aplicación cliente ni reiniciar el backend, simplemente se añade un nuevo servicio consumidor que escucha los eventos del sistema.  
+- **Escalabilidad:** si aumenta el procesamiento de correos o las consultas a proveedores externos, puede ser necesario replicar la aplicación completa, aunque solo una parte necesite más recursos.
+- **Disponibilidad:** al concentrar las funcionalidades en una misma unidad, un error puede afectar a gran parte del sistema. Aunque es posible utilizar varias instancias para reducir este riesgo, existe un mayor acoplamiento entre las funcionalidades.
+- **Rendimiento:** las tareas pesadas, como el análisis de correos y las consultas analíticas, pueden competir por los mismos recursos que las operaciones que necesitan respuestas rápidas para los usuarios.
+- **Mantenibilidad y evolucionabilidad:** las modificaciones en una integración externa pueden causar que haya que reconstruir y desplegar la aplicación completa, aunque el cambio afecte a una funcionalidad específica.
+- **Interoperabilidad:** la incorporación de nuevos proveedores o medios de transporte puede aumentar el acoplamiento entre los módulos.
+
+## Alternativa 2: Arquitectura cliente-servidor con procesamiento asíncrono orientado a eventos
+
+Los clientes web y móviles se comunicarían con un backend mediante un modelo cliente-servidor. Sin embargo, los procesos internos que no necesitan completarse durante la solicitud del usuario, como los correos electrónicos, el procesamiento de actualizaciones de vuelos y la generación de datos analíticos, se ejecutarían de forma asíncrona mediante eventos.
+
+Los componentes publicarían y consumirían eventos a través de un sistema de mensajería, evitando que los procesos internos dependan de una comunicación síncrona bloqueante entre sí.
+
+### Pros
+
+- **Rendimiento y latencia:** las consultas de los usuarios se atenderían directamente desde el servidor, mientras que las tareas más lentas, como el análisis de correos y la consulta de proveedores externos, se procesarían en segundo plano. Esto ayuda a cumplir los tiempos de respuesta exigidos para la web y los dispositivos móviles.
+- **Escalabilidad:** sería posible aumentar los recursos de los consumidores que procesan grandes volúmenes de correos, actualizaciones o datos analíticos sin tener que escalar todos los componentes del sistema.
+- **Disponibilidad y tolerancia a fallos:** si un proveedor externo deja de responder, los procesos dependientes de él pueden reintentarse posteriormente. Para ello, el sistema de mensajería debe contar con almacenamiento persistente de eventos y mecanismos de reintento.
+- **Interoperabilidad:** las integraciones con proveedores de viajes, servicios de correo y redes sociales pueden implementarse mediante componentes específicos que intercambien eventos con el resto del sistema.
+- **Evolucionabilidad y mantenibilidad:** la incorporación de nuevos medios de transporte o proveedores puede realizarse agregando nuevos componentes consumidores o adaptadores, siempre que respeten los contratos de comunicación establecidos.
+- **Aislamiento de responsabilidades:** el procesamiento de correos, la actualización de reservas y la analítica pueden ejecutarse de forma independiente, reduciendo la interferencia entre las operaciones principales y las tareas pesadas.
+
+### Contras
+
+- **Mayor complejidad inicial:** es necesario diseñar los eventos, definir sus contratos y configurar la infraestructura de mensajería, además de implementar los mecanismos de reintento y monitoreo.
+- **Consistencia eventual:** las actualizaciones recibidas desde un proveedor no siempre estarán disponibles inmediatamente, ya que deben pasar por el procesamiento asíncrono. Es necesario controlar que se cumpla el límite de actualización de 5 minutos.
+- **Dependencia de la infraestructura de mensajería:** si el sistema de mensajería falla o se satura, el procesamiento puede retrasarse.
+- **Mayor esfuerzo de monitoreo:** es necesario supervisar las colas, los retrasos, los errores de procesamiento y los reintentos para detectar problemas y asegurar que los eventos se procesen dentro de los plazos establecidos.
+
+## Elección: Alternativa 2
+
+Elegimos la **arquitectura cliente-servidor con procesamiento asíncrono orientado a eventos**, ya que se adapta mejor a los atributos de calidad más prioritarios del sistema Trotamundos.
+
+La arquitectura se divide en dos partes principales. Por un lado, el modelo cliente-servidor permite separar la interfaz de usuario de la lógica del backend y atender rápidamente las consultas y operaciones que necesitan una respuesta inmediata. Por otro lado, la arquitectura orientada a eventos permite ejecutar en segundo plano los procesos que pueden resultar lentos o consumir muchos recursos, sin bloquear las solicitudes de los usuarios.
+
+Esta elección favorece el cumplimiento de los principales atributos de calidad:
+
+- **Rendimiento:** las consultas se atienden directamente desde el servidor, mientras que el procesamiento de correos, las actualizaciones externas y las tareas analíticas se realizan de forma asíncrona.
+- **Disponibilidad:** los mecanismos de mensajería persistente y reintento permiten recuperarse de fallos temporales de los proveedores externos sin perder los eventos pendientes de procesamiento.
+- **Escalabilidad:** los componentes que reciben más carga pueden escalarse de manera independiente para responder a los picos de actividad, como los que se producen ante interrupciones importantes de viajes.
+- **Interoperabilidad:** las integraciones con correos electrónicos, aerolíneas, hoteles y redes sociales pueden organizarse en componentes específicos que se comuniquen mediante contratos definidos.
+- **Evolucionabilidad y mantenibilidad:** los contratos de los eventos permiten incorporar nuevos proveedores y medios de transporte reduciendo el impacto sobre los componentes existentes.
 
 
 <img width="99" height="152" alt="Diagrama_de_modulos_iteracion_1" src="https://github.com/user-attachments/assets/06e6493d-1eae-4426-8af8-1f6174211439" />
