@@ -8,11 +8,12 @@ Nos encontramos en un contexto greenfield de dominio maduro, en el que considera
 # Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
 En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos la mayoría de los drivers antes descriptos.
 Para elegir la aquitectura de referencia o estructura general del sistema vamos a tener en cuenta principalmente los atributos de calidad con mayor prioridad:
+
+- QA-R1: Frescura de datos (H,H)
+- QA-D1: Falla de infraestructura (H,H)
+- QA-E1: Carga pico (H,H)
+- QA-S2: Acceso al correo (H, H)
 - 
--
--
--
--
 -
 -
 
@@ -80,6 +81,7 @@ Esta elección favorece el cumplimiento de los principales atributos de calidad:
 
 <img width="99" height="152" alt="Diagrama_de_modulos_iteracion_1" src="https://github.com/user-attachments/assets/06e6493d-1eae-4426-8af8-1f6174211439" />
 
+
 # Paso 5: Instanciar elementos arquitectónicos, asignar responsabilidades y definir interfaces
 Las decisiones de diseño consideradas y adoptadas durante esta iteración se resumen en la siguiente tabla:  
 | Decisión de diseño y ubicación | Justificación |
@@ -90,4 +92,5 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 | **Crear un módulo de integración con proveedores externos.**| Encapsula la comunicación con proveedores de correo, aerolíneas, hoteles y otros servicios mediante adaptadores específicos. Esto reduce el acoplamiento con las APIs externas y facilita incorporar nuevos proveedores, favoreciendo la interoperabilidad y la evolucionabilidad. |
 | **Separar el procesamiento analítico de la persistencia operativa.**| Las consultas analíticas pueden consumir muchos recursos y perjudicar las operaciones habituales. Separar ambos tipos de procesamiento permite ejecutar análisis de tendencias, destinos y cancelaciones sin interferir directamente con la gestión de los viajes, favoreciendo el rendimiento y la escalabilidad. |
 | **Incorporar mecanismos de autenticación y autorización.**| Permite controlar el acceso a la información personal, proteger las cuentas de correo conectadas y garantizar que únicamente las personas autorizadas puedan consultar itinerarios compartidos. Esta decisión responde a los requerimientos de seguridad y privacidad. |
+
 
