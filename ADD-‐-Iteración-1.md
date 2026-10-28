@@ -167,7 +167,9 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 - Facilitar la obtención de información sobre reservas a partir de los correos electrónicos.
 - Permitir las interacciones previstas con las agencias de viajes y las redes sociales.
 
-## Vista de componentes y conectores
+---
+
+[Diagrama de componentes y conectores](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)
 
 **Usuario**
 - Interactuar con Trotamundos a través de la interfaz web o la aplicación móvil.
@@ -211,7 +213,7 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 
 **Base de datos**
 - Almacenar de forma persistente los datos operativos.
-- Proporcionar los datos solicitados a través del componente de comunicación con almacenamiento.
+- Proporcionar los datos solicitados a través del componente de comunicación con almacenamiento.  
 
 ## Conectores y comunicación entre componentes
 
