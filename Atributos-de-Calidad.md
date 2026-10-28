@@ -4,7 +4,7 @@ Las actualizaciones de viaje deben presentarse en la aplicación dentro de los 5
 
 **Atributo de Calidad:** Rendimiento
 
-### R1 · Propagación de actualizaciones
+### QA-R1 · Propagación de actualizaciones
 
 - **Fuente:** Sistema externo (aerolínea, hotel o arrendadora) que genera el cambio.
 - **Estímulo:** Evento de actualización de una reserva (ej. cancelación o cambio de puerta).
@@ -13,7 +13,7 @@ Las actualizaciones de viaje deben presentarse en la aplicación dentro de los 5
 - **Respuesta:** Recibe, normaliza, persiste y muestra la actualización en el viaje.
 - **Medida:** ≤ 5 minutos desde que la fuente la genera hasta que se ve en la app.
 
-### R2 · Latencia web
+### QA-R2 · Latencia web
 
 - **Fuente:** Viajero desde un navegador web.
 - **Estímulo:** Solicitud para ver el panel con sus viajes y reservas.
@@ -22,7 +22,7 @@ Las actualizaciones de viaje deben presentarse en la aplicación dentro de los 5
 - **Respuesta:** Devuelve el listado de viajes con sus reservas.
 - **Medida:** Tiempo de respuesta ≤ 800 milisegundos.
 
-### R3 · Primer despliegue en móvil
+### QA-R3 · Primer despliegue en móvil
 
 - **Fuente:** Viajero desde la app móvil.
 - **Estímulo:** Apertura de la app.
@@ -37,7 +37,7 @@ Sistema global, accesible en todo momento, con un máximo de 5 minutos por mes d
 
 **Atributo de Calidad:** Disponibilidad
 
-### D1 · Caída de una región
+### QA-D1 · Caída de una región
 
 - **Fuente:** Infraestructura interna (centro de datos / región cloud).
 - **Estímulo:** Caída completa de una región.
@@ -46,7 +46,7 @@ Sistema global, accesible en todo momento, con un máximo de 5 minutos por mes d
 - **Respuesta:** Detecta la falla, redirige el tráfico a otra región activa, notifica a operaciones y registra el incidente.
 - **Medida:** 0 reservas confirmadas perdidas e indisponibilidad no planificada acumulada ≤ 5 min/mes.
 
-### D2 · Falla de un proveedor externo
+### QA-D2 · Falla de un proveedor externo
 
 - **Fuente:** Externa (API de una aerolínea).
 - **Estímulo:** Omisión (la API no responde o devuelve error).
@@ -61,7 +61,7 @@ Dimensionar para 15 millones de cuentas y 2 millones de usuarios activos semanal
 
 **Atributo de Calidad:** Escalabilidad
 
-### E1 · Pico por disrupción masiva
+### QA-E1 · Pico por disrupción masiva
 
 - **Fuente:** Usuarios finales concurrentes (2 millones de usuarios activos semanales con picos concentrados entre domingo-lunes y jueves-viernes, o alertas masivas por cancelaciones climáticas).
 - **Estímulo:** Aumento abrupto del tráfico de consultas concurrentes y peticiones de actualización (ej. un incremento del 300% sobre la tasa base de peticiones por segundo).
@@ -76,7 +76,7 @@ Integración fluida con aerolíneas, hoteles y arrendadoras mediante APIs están
 
 **Atributo de Calidad:** Interoperabilidad
 
-### I1 · Nuevo proveedor de viajes
+### QA-I1 · Nuevo proveedor de viajes
 
 - **Fuente:** Proveedor (nueva aerolínea, hotel o arrendadora) / stakeholder del negocio.
 - **Estímulo:** Petición de integrar un nuevo proveedor que expone una API estándar.
@@ -85,7 +85,7 @@ Integración fluida con aerolíneas, hoteles y arrendadoras mediante APIs están
 - **Respuesta:** Se agrega un adaptador que traduce al modelo canónico de reserva, se prueba y se despliega sin tocar los demás conectores.
 - **Medida:** ≤ 2 semanas y 0 módulos existentes modificados.
 
-### I2 · Nuevo proveedor de correo o red social
+### QA-I2 · Nuevo proveedor de correo o red social
 
 - **Fuente:** Stakeholder del negocio.
 - **Estímulo:** Petición de agregar un nuevo proveedor de correo (escaneo) o una nueva red social (compartir itinerarios).
@@ -100,7 +100,7 @@ Integración fluida con aerolíneas, hoteles y arrendadoras mediante APIs están
 
 El sistema procesa información personal; debe garantizar acceso seguro y autorizado a los correos y permitir compartir itinerarios de modo que solo las personas designadas puedan verlos.
 
-### S1 · Acceso indebido a itinerarios compartidos
+### QA-S1 · Acceso indebido a itinerarios compartidos
 
 - **Fuente:** Usuario autenticado no designado o atacante externo.
 - **Estímulo:** Intento no autorizado de ver un itinerario compartido.
@@ -109,7 +109,7 @@ El sistema procesa información personal; debe garantizar acceso seguro y autori
 - **Respuesta:** Autentica al actor, valida su autorización contra las personas designadas por el dueño, deniega el acceso y lo registra en la auditoría.
 - **Medida:** 100 % de los accesos no autorizados bloqueados, 0 itinerarios expuestos.
 
-### S2 · Compromiso del acceso al correo
+### QA-S2 · Compromiso del acceso al correo
 
 - **Fuente:** Atacante externo con tokens robados.
 - **Estímulo:** Intento no autorizado de leer el correo de un usuario con credenciales o tokens comprometidos.
@@ -124,7 +124,7 @@ Prever la integración futura de otros medios de transporte (trenes, autobuses, 
 
 **Atributo de Calidad:** Modificabilidad
 
-### M1 · Nuevo medio de transporte
+### QA-M1 · Nuevo medio de transporte
 
 - **Fuente:** Propietario del producto / desarrollador.
 - **Estímulo:** Directiva de agregar un nuevo medio de transporte (ej. trenes).
@@ -139,7 +139,7 @@ Interfaz rica que aproveche capacidades nativas como el GPS en móviles, y siste
 
 **Atributo de Calidad:** Usabilidad
 
-### U1 · Interfaz móvil con GPS
+### QA-U1 · Interfaz móvil con GPS
 
 - **Fuente:** Viajero (usuario final) en su celular durante el viaje.
 - **Estímulo:** Quiere saber cómo llegar a su próximo tramo (aeropuerto, estación u hotel).
@@ -148,7 +148,7 @@ Interfaz rica que aproveche capacidades nativas como el GPS en móviles, y siste
 - **Respuesta:** Usa el GPS para mostrar el próximo tramo con la distancia o ruta hasta el punto, anticipando lo que necesita.
 - **Medida:** Información accesible en ≤ 2 toques y ≤ 10 segundos, y 90 % de los usuarios nuevos completa la tarea sin ayuda.
 
-### U2 · Nueva región o idioma
+### QA-U2 · Nueva región o idioma
 
 - **Fuente:** Usuario final operando desde una región internacional con idioma, moneda y formatos horarios locales.
 - **Estímulo:** El usuario cambia la configuración de localización o accede desde una nueva región geográfica.
