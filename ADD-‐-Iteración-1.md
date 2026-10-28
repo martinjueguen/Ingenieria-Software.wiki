@@ -226,3 +226,8 @@ Los principales mecanismos de comunicación representados en la vista son los si
 | **Mensajes asíncronos** | Transportar los eventos desde el bus hasta el componente de procesamiento en segundo plano, sin bloquear al productor mientras se ejecuta el trabajo. |
 | **Lectura y escritura** | Permitir que el servidor de aplicaciones y el procesamiento en segundo plano accedan a los datos mediante el componente de comunicación con almacenamiento. |
 | **Acceso a la base de datos** | Conectar el componente de comunicación con almacenamiento con la base de datos para persistir y recuperar la información. |
+
+
+# Paso 7: Revisión de los drivers atacados y del logro del objetivo de la iteración
+
+Dado que conseguimos una estructura inicial del sistema (se eligió una arquitectura cliente-servidor con procesamiento asíncrono orientado a eventos), el CRN-1 (Driver atacado en esta iteración) fue conseguido, por lo que el objetivo de la iteración lo fue también. Además, se atacaron parcialmente los drivers: 
