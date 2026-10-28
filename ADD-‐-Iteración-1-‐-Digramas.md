@@ -9,6 +9,6 @@ La arquitectura se organiza en tres capas: el cliente, que proporciona las inter
 
 ## Diagrama de componentes y conectores:
 
-<img width="631" height="1584" alt="image" src="https://github.com/user-attachments/assets/8b6d5685-38d7-4c47-9e4d-e25ea2b747ad" />
+<img width="611" height="1634" alt="image" src="https://github.com/user-attachments/assets/adb8c889-11e1-4d8f-a474-d4233d9baba5" />
 
 En este diagrama, las flechas representan los conectores de comunicación. Las solicitudes entre el cliente y el servidor son sincrónicas, mientras que los eventos enviados al bus se procesan asincrónicamente.
