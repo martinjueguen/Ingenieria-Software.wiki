@@ -74,10 +74,7 @@ Esta elección favorece el cumplimiento de los principales atributos de calidad:
 - **Evolucionabilidad y mantenibilidad:** los contratos de los eventos permiten incorporar nuevos proveedores y medios de transporte reduciendo el impacto sobre los componentes existentes.
 
 
-<img width="99" height="152" alt="Diagrama_de_modulos_iteracion_1" src="https://github.com/user-attachments/assets/06e6493d-1eae-4426-8af8-1f6174211439" />
-
-
-# Paso 5: Instanciar elementos arquitectónicos, asignar responsabilidades y definir interfaces
+# Paso 5: Registrar decisiones de diseño
 Las decisiones de diseño consideradas y adoptadas durante esta iteración se resumen en la siguiente tabla:  
 | Decisión de diseño y ubicación | Justificación |
 |---|---|
@@ -88,4 +85,7 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 | **Separar el procesamiento analítico de la persistencia operativa.**| Las consultas analíticas pueden consumir muchos recursos y perjudicar las operaciones habituales. Separar ambos tipos de procesamiento permite ejecutar análisis de tendencias, destinos y cancelaciones sin interferir directamente con la gestión de los viajes, favoreciendo el rendimiento y la escalabilidad. |
 | **Incorporar mecanismos de autenticación y autorización.**| Permite controlar el acceso a la información personal, proteger las cuentas de correo conectadas y garantizar que únicamente las personas autorizadas puedan consultar itinerarios compartidos. Esta decisión responde a los requerimientos de seguridad y privacidad. |
 
+# Paso 6: Vistas e instanciación de elementos y responsabilidades
 
+[[Diagrama de modulos]]
+<img width="99" height="152" alt="Diagrama_de_modulos_iteracion_1" src="https://github.com/user-attachments/assets/06e6493d-1eae-4426-8af8-1f6174211439" />
