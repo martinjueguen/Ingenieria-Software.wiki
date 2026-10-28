@@ -3,21 +3,17 @@
 Nos encontramos en un contexto greenfield de dominio maduro, en el que consideraremos que nuestros drivers serán los descriptos en la wiki, visitando:  
 [[Atributos de Calidad]]  
 [[Requerimientos Funcionales]]  
-[[Restricciones]]  
+[[Restricciones y Concerns]]  
 [[ArbolDeUtilidad]]
+
 # Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
-En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos la mayoría de los drivers antes descriptos.
+En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos el driver CRN-1 (Definición de la estructura del sistema).
 Para elegir la aquitectura de referencia o estructura general del sistema vamos a tener en cuenta principalmente los atributos de calidad con mayor prioridad:
 
-- QA-R1: Frescura de datos (H,H)
-- QA-D1: Falla de infraestructura (H,H)
-- QA-E1: Carga pico (H,H)
-- QA-S2: Acceso al correo (H,H)
-- QA-R2: Tiempo de respuestas web (H,M)
-- QA-D2: Falla de proveedor externo (H,M)
-- QA-I1: Proveedores de viajes (H,M)
-- QA-S1: Autorizacion de itinerariós (H,M)
-- QA-M1: Nuevos medios de transporte (H,M)
+- QA-R1: Propagación de actualizaciones (H,H)
+- QA-D1: Caída de una región (H,H)
+- QA-E1: Pico por disrupción masiva (H,H)
+- QA-S2: Compromiso del acceso al correo (H,H)
 
 *(Importancia para el negocio, Dificultad de implementacion)  
 *H=High (alta)  
