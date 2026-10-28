@@ -4,8 +4,7 @@ Nos encontramos en un contexto greenfield de dominio maduro, en el que considera
 [[Atributos de Calidad]]  
 [[Requerimientos Funcionales]]  
 [[Restricciones]]  
-[[ArbolDeUtilidad]]  
-[diagrama-de-modulos](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-modulos)
+[[ArbolDeUtilidad]]
 # Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
 En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos la mayoría de los drivers antes descriptos.
 Para elegir la aquitectura de referencia o estructura general del sistema vamos a tener en cuenta principalmente los atributos de calidad con mayor prioridad:
