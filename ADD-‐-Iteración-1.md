@@ -3,7 +3,7 @@
 Nos encontramos en un contexto greenfield de dominio maduro, en el que consideraremos que nuestros drivers serán los descriptos en la wiki, visitando:  
 [[Atributos de Calidad]]  
 [[Requerimientos Funcionales]]  
-[[Restricciones]]
+[[Restricciones]]  
 [[ArbolDeUtilidad]]
 
 # Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
