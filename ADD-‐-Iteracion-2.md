@@ -1,176 +1,213 @@
 # Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
 
-En esta iteración vamos a atacar los requerimientos funcionales principales del sistema, que consiste en la gestión de reservas, la organización por viaje y las interfaces web y movil, teniendo en cuenta también atributos de calidad para que el sistema responda rápido, organize las reservas correctamente y soporte millones de usuarios, por lo tanto, los drivers seleccionados son:
+El objetivo de esta iteración es diseñar internamente el subsistema central de **Gestión de Viajes y Reservas** y optimizar la recuperación y presentación de datos para cumplir con los requerimientos interactivos de los usuarios.
 
-- US-04: Gestión manual de reservas  
-- US-05: Ciclo de vida del viaje (agrupación y archivado)  
-- QA-R2: Latencia Web (H,M)  
-- QA-R3: Primer despliegue móvil (M,M)  
-- QA-D1: Caída de una región (H,H)  
-- QA-E1: Pico por disrupción masiva (H,H)  
-- QA-U1: Interfaz móvil con GPS (H,L)  
-- QA-U2: Nueva región o idioma (M,M)  
+**Drivers seleccionados:**
+- **US-04:** Gestión manual de reservas
+- **US-05:** Ciclo de vida del viaje (agrupación y archivado automático)
+- **QA-R2:** Latencia web (H,M)
+- **QA-R3:** Primer despliegue móvil (M, M)
 
 # Paso 3: Elección de elemento/s a refinar
 
-En esta segunda iteración vamos a refinar los elementos de la estructura generada en la iteración 1 que participan directamente en la gestión de reservas, la organización de viajes y los atributos de calidad seleccionados en el paso 2.
-Estos elementos son:
-- Cliente web y aplicación móvil  
-- API / Acceso al sistema y Gestión de viajes y reservas  
-- Integración con servicios externos  
-- Procesamiento asíncrono y bus de eventos  
-- Comunicación con almacenamiento y base de datos  
-- Estructura de despliegue del sistema  
+Refinaremos los elementos definidos en la Capa 2 y Capa 3 de la Iteración 1 involucrados en la interacción del usuario:
+1. **Módulo "Gestión de viajes y reservas"** (Capa 2).
+2. **Módulo "API / Acceso al sistema"** (Capa 2).
+3. **Módulo "Comunicación con almacenamiento" y "Base de datos"** (Capa 3). 
 
 # Paso 4: Elección de uno o más conceptos de diseño para satisfacer los drivers seleccionados
 
-## Concepto 1: Arquitectura en capas y separación de responsabilidades
+## Concepto 1: Descomposición modular interna de la gestión de viajes y reservas
 
-Se mantendrá la separación entre clientes, lógica de negocio y acceso a datos. El módulo de gestión de viajes y reservas será responsable de las operaciones de creación, consulta, modificación y eliminación de reservas, y también de la agrupación y el archivado de viajes.
-Se aplicarán las tácticas de **aumentar la cohesión** y **reducir el acoplamiento**, así cada módulo tiene responsabilidades bien definidas y las modificaciones en uno afectan lo menos posible a los demás.
+Se divide el módulo general de "Gestión de viajes y reservas" en tres submódulos con responsabilidades bien delimitadas:
+1. **Servicio de Reservas:** gestiona el alta, baja, modificación y consulta de reservas individuales (vuelos, hoteles, autos, etc.).
+2. **Servicio de Itinerarios:** implementa las reglas para agrupar reservas dentro de un viaje en función de fechas, destinos y secuencias temporales.
+3. **Gestor de Ciclo de Vida:** se encarga de gestionar los estados del viaje (planificado, en curso, finalizado, archivado).
 
-### Pros
+### Pros:
+- **Alta cohesión:** cada submódulo tiene una única responsabilidad clara dentro del dominio de viajes.
+- **Bajo acoplamiento:** permite modificar las reglas de creación de reservas o agregar nuevos transportes sin alterar la forma en que los viajes se agrupan.
+- **Mantenibilidad:** facilita realizar pruebas unitarias y de integración sobre cada parte de la lógica de negocio por separado.
 
-- Facilita el mantenimiento y la evolución del sistema, ya que las responsabilidades están separadas.
-- Permite reutilizar la lógica de gestión de reservas desde las interfaces web y móvil.
-- Facilita las pruebas de cada módulo.
+### Contras:
+- Requiere coordinar la comunicación interna entre el servicio de reservas y el de itinerarios cuando una acción afecta a ambos (por ejemplo, al eliminar una reserva que deja a un viaje sin tramos).
 
-### Contras
+### Tácticas aplicadas:
+- **Aumentar la coherencia semántica (*Increase semantic coherence*):** agrupa funciones que están estrechamente vinculadas por su propósito funcional dentro del dominio.
+- **Encapsular (*Encapsulate*):** oculta la estructura interna de cómo se almacena o agrupa un itinerario detrás de interfaces bien definidas.
 
-- Introduce sobrecarga de comunicación entre capas.
-- La separación puede complicar operaciones que necesitan interactuar con varios módulos.
+### Drivers afectados:
+- **US-04 (Gestión manual de reservas):** *Seleccionado.* Resuelve la creación, edición y eliminación de reservas individuales.
+- **US-05 (Ciclo de vida del viaje):** *Seleccionado.* Otorga un componente exclusivo para agrupar y manejar los estados del viaje.
+- **QA-M1 (Nuevo medio de transporte):** *No seleccionado para esta iteración.* Se ve favorecido, ya que al encapsular los tipos de reserva será más fácil agregar nuevos medios en el futuro.
 
-**Drivers relacionados:** US-04, US-05, QA-R2, QA-U2.
+---
 
-## Concepto 2: Arquitectura orientada a eventos para soportar picos de demanda
+## Concepto 2: Caché de lectura en memoria para itinerarios activos
 
-Se mantendrá el bus de eventos definido en la iteración anterior, utilizando el procesamiento asíncrono para desacoplar las solicitudes de los usuarios de las tareas que requieren procesamiento en segundo plano.
-Para soportar picos de demanda se aplicarán las tácticas de **introducir concurrencia (Introduce Concurrency)** y **aumentar los recursos (Increase Resources)**, permitiendo incrementar la cantidad de consumidores que procesan los mensajes en paralelo cuando aumenta la carga. Además, se monitorizará la cantidad de mensajes pendientes para detectar acumulaciones y evaluar la necesidad de ampliar la capacidad de procesamiento.
+Se introduce un componente de almacenamiento temporal en memoria (*in-memory cache*) intermedio entre la capa de aplicación y la base de datos. Dado que la lectura de un itinerario es mucho más frecuente que su modificación (los usuarios consultan repetidamente sus viajes durante el trayecto), las consultas se resuelven contra la memoria rápida. Cuando el usuario realiza una modificación manual o se recibe una actualización externa, la entrada correspondiente de la caché se invalida o actualiza.
 
-### Pros
-- Evita que las tareas en segundo plano bloqueen las solicitudes interactivas de los usuarios.
-- Permite procesar múltiples mensajes en paralelo.
-- Facilita aumentar la capacidad de procesamiento durante las disrupciones masivas sin tener que escalar todos los componentes del sistema.
+### Pros:
+- **Tiempos de respuesta mínimos:** permite devolver los datos en decenas de milisegundos, ya que evita accesos a disco y la ejecución repetitiva de consultas SQL complejas con múltiples uniones (*JOINs*).
+- **Alivio a la base de datos:** disminuye drásticamente el tráfico de lectura concurrente sobre la base de datos transaccional.
 
-### Contras
-- El bus de eventos agrega infraestructura y complejidad de configuración y monitoreo.
-- Si la cantidad de mensajes recibidos supera la capacidad de procesamiento, pueden acumularse mensajes pendientes.
-- El procesamiento concurrente requiere controlar las operaciones que modifican los mismos datos para evitar inconsistencias.
+### Contras:
+- **Complejidad de consistencia:** exige implementar políticas de invalidación rigurosas (*cache invalidation*) para no mostrar datos viejos tras una modificación manual.
+- **Costo de recursos:** requiere memoria RAM adicional en el servidor o en un servicio dedicado.
 
-**Driver relacionado:** QA-E1
+### Tácticas aplicadas:
+- **Mantener múltiples copias de datos (*Maintain multiple copies of data / Caching*):** almacena copias de itinerarios de consulta frecuente en memoria volátil de acceso rápido.
+- **Reducir la sobrecarga computacional (*Reduce computational overhead*):** evita procesar repetidamente las relaciones entre viajes y reservas para solicitudes de solo lectura.
 
-## Concepto 3: Redundancia y recuperación ante fallos
+### Drivers afectados:
+- **QA-R2 (Latencia web):** *Seleccionado.* Es la táctica principal para asegurar que el panel web cargue en menos de 800 ms.
+- **QA-E1 (Pico por disrupción masiva):** *No seleccionado para esta iteración.* Se ve favorecido porque la caché amortigua la avalancha de lecturas simultáneas ante cancelaciones o contingencias climáticas.
 
-Para mejorar la disponibilidad, se propone utilizar **redundancia activa**, manteniendo varias instancias del sistema en funcionamiento. Además, se distribuirán las solicitudes entre las instancias disponibles.
-Se aplicarán las tácticas de **detección de fallos** mediante monitorización y **reconfiguración** para dirigir las solicitudes hacia las instancias que continúen funcionando. 
+---
 
-### Pros
-- Reduce el riesgo de que la falla de una instancia interrumpa todo el servicio.
-- Permite distribuir las solicitudes entre varias instancias.
+## Concepto 3: Optimización del contrato de datos móvil (Endpoint de resumen ligero)
 
-### Contras
-- Aumenta los costos de infraestructura al mantener varias instancias y regiones.
-- La replicación de datos y la recuperación ante fallos agregan complejidad.
-- Si la detección o la reconfiguración tardan demasiado, puede existir una interrupción temporal del servicio.
+Se diseña un recurso específico y ligero en la API para clientes móviles (*Trip Summary*). En lugar de transferir el historial completo o todos los detalles de cada reserva en la pantalla de bienvenida, este endpoint provee únicamente la información crítica del próximo tramo (ej. número de vuelo, horario, código de reserva y estado). Los detalles completos y los viajes pasados se descargan bajo demanda mediante carga diferida (*lazy loading* o paginación).
 
-**Drivers relacionados:** QA-D1, QA-E1.
+### Pros:
+- **Transferencia eficiente:** minimiza el tamaño del paquete JSON enviado por la red celular (4G/móvil).
+- **Renderizado rápido:** la aplicación móvil procesa y renderiza el contenido útil de forma inmediata, logrando pintar la pantalla sin demoras.
 
-## Concepto 4: Gestión de recursos para mejorar el rendimiento y la escalabilidad
+### Contras:
+- Obliga al backend a mantener un contrato de datos específico o endpoints con proyecciones reducidas, sumando leve mantenimiento en la API.
+- Si el usuario navega a ver el detalle de inmediato, se requiere una segunda solicitud de red.
 
-Para soportar los picos de demanda se aplicarán las tácticas de **aumentar los recursos (Increase Resources)** e **introducir concurrencia (Introduce Concurrency)**, permitiendo atender más solicitudes y procesar distintas tareas en paralelo.
-También se podrán mantener copias de datos de consulta frecuente mediante **caché**, reduciendo accesos repetidos a la base de datos. El procesamiento asíncrono permitirá aumentar los recursos destinados a los consumidores de eventos cuando crezca la cantidad de actualizaciones pendientes.
+### Tácticas aplicadas:
+- **Limitar el tamaño de las respuestas / transferencias eficientes (*Bound execution times / Bound response sizes*):** acota la cantidad de bytes transferidos para garantizar que la respuesta arribe y se procese dentro del umbral temporal exigido.
+- **Reducir la sobrecarga computacional (*Reduce computational overhead*):** elimina el cálculo y serialización de campos no visualizados en la pantalla inicial de la app móvil.
 
-### Pros
-- Permite atender una mayor cantidad de solicitudes y procesar tareas en paralelo.
-- Reduce la carga sobre la base de datos mediante el uso de caché.
-- Facilita responder a los picos de demanda sin aumentar necesariamente los recursos de todos los componentes.
+### Drivers afectados:
+- **QA-R3 (Primer despliegue en móvil):** *Seleccionado.* Es la clave para lograr el *First-contentful paint* en menos de 1.4 segundos en conexiones móviles.
+- **QA-U1 (Interfaz móvil con GPS):** *No seleccionado para esta iteración.* Se ve favorecido al tener rápidamente disponible en memoria del celular el próximo destino a geolocalizar.
 
-### Contras
-- Aumentar los recursos puede incrementar los costos de infraestructura.
-- La concurrencia puede introducir problemas de sincronización al modificar reservas simultáneamente.
-- La caché puede mostrar información desactualizada si no se implementan mecanismos adecuados de actualización o invalidación.
+---
 
-**Drivers relacionados:** QA-R2, QA-R3, QA-E1.
+## Concepto 4: Proceso programado en segundo plano para archivado automático
 
-## Concepto 5: Optimización de la interfaz móvil e internacionalización
+En lugar de evaluar si un viaje debe archivarse al momento exacto en que un usuario abre la aplicación (lo que agregaría escrituras y sobrecarga a una petición de lectura), la regla de archivado se delega a un proceso periódico en segundo plano (*scheduled background job*). Este proceso revisa en momentos de baja carga los viajes cuya fecha de finalización ya expiró y actualiza su estado a "Archivado".
 
-Para mejorar el tiempo de despliegue inicial, la aplicación móvil cargará primero el contenido necesario para mostrar los viajes y las reservas, evitando solicitar información que no sea necesaria en ese momento.
-Se podrán almacenar localmente recursos estáticos para reducir tiempos de carga. Para facilitar la incorporación de nuevos idiomas y regiones, los textos y las configuraciones regionales se mantendrán separados de la lógica de negocio mediante archivos de recursos.
-La aplicación podrá utilizar el GPS del dispositivo cuando sea necesario y el usuario haya otorgado los permisos correspondientes.
+### Pros:
+- **No penaliza las consultas interactivas:** la consulta del usuario sigue siendo una lectura limpia y rápida, sin verse afectada por chequeos lógicos pesados.
+- **Procesamiento ordenado por lotes:** permite archivar grandes volúmenes de viajes de forma controlada y en una única operación periódica.
 
-### Pros
-- Reduce la cantidad de información que debe cargarse inicialmente y favorece una respuesta rápida de la aplicación.
-- Facilita la incorporación de nuevos idiomas y regiones.
-- El uso del GPS permite ofrecer funcionalidades contextuales según la ubicación del usuario.
+### Contras:
+- **Consistencia temporal leve:** puede existir una ventana de pocas horas entre que un viaje finaliza y el proceso lo archiva efectivamente de la vista principal.
 
-### Contras
-- La optimización requiere decidir qué información se carga inicialmente y cuál se solicita después.
-- Mantener recursos para varios idiomas y regiones agrega trabajo de traducción y pruebas.
-- El GPS depende de los permisos del usuario y de la disponibilidad de ubicación del dispositivo.
+### Tácticas aplicadas:
+- **Programar recursos (*Schedule resources*):** asigna la ejecución de tareas de mantenimiento en momentos e intervalos controlados.
+- **Diferir vinculación / procesamiento (*Defer binding / Asynchronous execution*):** pospone la actualización del estado del ciclo de vida separándola de las operaciones interactivas del usuario.
 
-**Drivers relacionados:** QA-R3, QA-U1, QA-U2.
+### Drivers afectados:
+- **US-05 (Ciclo de vida del viaje):** *Seleccionado.* Resuelve el archivado automático de viajes finalizados.
+- **QA-R2 (Latencia web):** *Seleccionado.* Protege el tiempo de respuesta al no mezclar tareas de mantenimiento con las lecturas interactivas del usuario.
 
 # Paso 5: Registrar decisiones de diseño
 
-Las decisiones de diseño consideradas y adoptadas durante esta iteración se resumen en la siguiente tabla:
-
 | Decisión de diseño y ubicación | Justificación |
 |---|---|
-| **Centralizar la gestión de viajes y reservas en el backend.** | Permite reutilizar la misma lógica desde las interfaces web y móvil, evitando duplicaciones y facilitando las operaciones de creación, consulta, modificación y eliminación de reservas. También permite centralizar la agrupación y el archivado de viajes completados. |
-| **Mantener la arquitectura orientada a eventos para el procesamiento en segundo plano.** | Permite desacoplar las solicitudes interactivas del procesamiento de tareas en segundo plano. Facilita procesar mensajes en paralelo y aumentar la capacidad de los consumidores ante picos de demanda, favoreciendo la escalabilidad. |
-| **Incorporar redundancia y despliegue en múltiples regiones.** | Permite reducir el impacto de la caída de una instancia o región mediante instancias alternativas y mecanismos de recuperación. La replicación de datos y la reconfiguración deberán definirse para mantener la disponibilidad del servicio ante fallos regionales. |
-| **Aplicar tácticas de rendimiento y gestión de recursos.** | El aumento de recursos y la concurrencia permiten atender más solicitudes y procesar varias tareas en paralelo. Además, se optimizarán las consultas y se evaluará el uso de caché para información de consulta frecuente, procurando cumplir los tiempos de respuesta requeridos sin comprometer la actualización de las reservas. |
-| **Optimizar la carga inicial de las interfaces web y móvil.** | Permite priorizar la información necesaria para que los usuarios puedan comenzar a utilizar la aplicación rápidamente. En particular, cargar primero el contenido esencial contribuye a cumplir los objetivos de latencia web y primer despliegue móvil. |
-| **Separar los textos y las configuraciones regionales de la lógica de la aplicación.** | Facilita incorporar nuevos idiomas y adaptar la aplicación a diferentes regiones sin modificar de manera general la lógica de negocio. |
-| **Permitir el acceso al GPS desde la aplicación móvil.** | Habilita funcionalidades basadas en la ubicación del usuario, respetando los permisos otorgados y las capacidades del dispositivo. |
+| **Descomponer el módulo de gestión de viajes y reservas en submódulos especializados de Reservas, Itinerarios y Ciclo de Vida.** | Permite separar la lógica encargada de validar y persistir reservas individuales de las reglas necesarias para agruparlas cronológica y geográficamente dentro de un viaje. Esta división evita el acoplamiento entre los distintos tipos de reservas y la estructura general del itinerario, lo que facilita incorporar nuevos medios de transporte en el futuro sin alterar la gestión del viaje y simplifica el mantenimiento y las pruebas de cada funcionalidad de forma aislada. |
+| **Incorporar un componente de caché en memoria para los itinerarios activos.** | Los usuarios consultan sus itinerarios reiteradas veces durante sus viajes, mientras que las modificaciones ocurren con menor frecuencia. Servir estas consultas de lectura directamente desde la memoria evita el acceso al disco y la ejecución continua de consultas complejas con múltiples uniones (*JOINs*) en la base de datos relacional. Esto resulta fundamental para asegurar que el panel web devuelva la información por debajo de los 800 ms requeridos y protege a la base de datos transaccional de una sobrecarga innecesaria. |
+| **Implementar una política de invalidación de caché ante modificaciones de reservas.** | Permite mantener la consistencia entre los datos cacheados y la base de datos persistente. Al invalidar o actualizar la entrada del viaje en la memoria caché inmediatamente después de que el usuario crea, edita o elimina una reserva manualmente, se garantiza que las siguientes solicitudes de consulta reflejen los cambios de forma fidedigna, impidiendo que el viajero visualice datos desactualizados en su panel. |
+| **Definir un recurso o endpoint de resumen ligero (*Trip Summary*) en la API para clientes móviles.** | Las conexiones móviles presentan mayor latencia y variabilidad de ancho de banda que las redes cableadas. Limitar el paquete de datos inicial a la información estrictamente necesaria para la pantalla principal (como el próximo tramo y su estado) reduce notablemente el tamaño de la respuesta JSON y el tiempo de procesamiento en el celular. Esto permite alcanzar el objetivo de desplegar el primer contenido útil en menos de 1.4 segundos, dejando los detalles exhaustivos del viaje para solicitudes posteriores bajo demanda. |
+| **Delegar el archivado automático de viajes a un proceso periódico en segundo plano.** | Evaluar si un viaje ha concluido y modificar su estado durante las peticiones interactivas del usuario agregaría procesamiento y bloqueos de escritura innecesarios en el camino crítico de lectura. Resolver esta tarea mediante un proceso programado que revisa los viajes expirados de forma periódica mantiene organizada la vista principal de los usuarios y asegura el cumplimiento del ciclo de vida sin perjudicar los tiempos de respuesta interactivos del sistema. |
 
 # Paso 6: Vistas e instanciación de elementos y responsabilidades
 
-En esta iteración refinaremos las vistas de la iteración 1, manteniendo la arquitectura cliente-servidor con procesamiento asíncrono orientado a eventos.
+## Asignación de responsabilidades (Vista de módulos)
 
-## 6.1. Vista de módulos
+### Capa 1: Cliente
 
-**Capa 1: Cliente**
-- **Interfaz web:** consultar y administrar viajes y reservas, optimizando la carga inicial y adaptando los formatos a cada región.
-- **Aplicación móvil:** ofrecer las mismas funcionalidades, optimizar la carga inicial y permitir el acceso al GPS con autorización del usuario.
+**Interfaz web**
+- Enviar solicitudes de consulta de itinerarios y edición manual de reservas.
+- Mostrar la información consolidada de los viajes en el navegador.
 
-**Capa 2: Servidor de aplicaciones**
-- **API / Acceso al sistema:** recibir solicitudes, validarlas y derivarlas a los módulos correspondientes.
-- **Gestión de viajes y reservas:** crear, consultar, modificar y eliminar reservas; agruparlas por viaje y archivar los viajes completados.
-- **Bus de eventos:** distribuir mensajes para su procesamiento asíncrono.
-- **Procesamiento asíncrono:** ejecutar tareas en segundo plano y permitir aumentar la cantidad de consumidores ante picos de demanda.
-- **Integración con servicios externos:** comunicarse con proveedores turísticos y servicios de correo mediante sus APIs.
+**Aplicación móvil**
+- Solicitar el resumen ligero del próximo viaje para acelerar el primer despliegue.
+- Permitir la gestión manual de reservas y solicitar detalles completos bajo demanda.
 
-**Capa 3: Datos**
-- **Comunicación con almacenamiento:** centralizar las operaciones de lectura y escritura.
-- **Base de datos:** almacenar usuarios, viajes y reservas, contemplando mecanismos de replicación para mejorar la disponibilidad.
+### Capa 2: Servidor de aplicaciones
 
-## 6.2. Vista de componentes y conectores
+**API / Acceso al sistema**
+- Exponer los endpoints REST de consulta y gestión de viajes.
+- Ofrecer un endpoint de resumen optimizado para clientes móviles.
+- Validar las solicitudes entrantes y derivarlas a los servicios correspondientes.
 
-Se mantienen los componentes principales de la iteración anterior, con las siguientes responsabilidades:
+**Servicio de reservas**
+- Implementar la lógica para crear, modificar y eliminar reservas manualmente (US-04).
+- Validar los datos de las reservas antes de su almacenamiento.
+- Notificar cambios al gestor de caché y al servicio de itinerarios.
 
-- **Web / Aplicación móvil:** enviar solicitudes y presentar resultados.
-- **Distribuidor de solicitudes:** distribuir las solicitudes entre las instancias disponibles del servidor.
-- **Servidor de aplicaciones:** ejecutar la lógica de negocio y acceder a los datos.
-- **Integraciones externas:** comunicarse con los proveedores.
-- **Bus de eventos y procesamiento en segundo plano:** distribuir y procesar tareas de manera asíncrona y concurrente.
-- **Comunicación con almacenamiento y base de datos:** persistir y recuperar la información.
+**Servicio de itinerarios**
+- Agrupar reservas en viajes según fechas y destinos (US-05).
+- Construir el consolidado del itinerario para las vistas del usuario.
 
-Los componentes se comunican mediante solicitudes y respuestas, APIs externas, eventos y operaciones de lectura y escritura.
+**Gestor de ciclo de vida**
+- Revisar periódicamente las fechas de fin de viaje y archivarlos automáticamente (US-05).
+- Ejecutar el archivado en segundo plano sin bloquear las consultas de los usuarios.
 
-## 6.3. Vista de despliegue
+**Gestor de caché**
+- Resolver consultas de itinerarios desde la memoria rápida (*Cache Hit/Miss*).
+- Invalidar o actualizar copias en memoria tras una modificación de reservas.
 
-Se propone desplegar el sistema en **dos regiones**, cada una con instancias del servidor de aplicaciones, bus de eventos, procesamiento en segundo plano y acceso a los datos.
-Un distribuidor de solicitudes enviará el tráfico a las instancias disponibles. Se deberán definir los mecanismos de replicación de datos y recuperación del bus de eventos para afrontar la caída de una región.
-Esta propuesta busca mejorar la disponibilidad y soportar picos de demanda, aunque su funcionamiento deberá validarse mediante el diseño detallado del despliegue.
+### Capa 3: Datos
 
-## 6.4. Relación con los drivers
+**Caché en memoria**
+- Almacenar copias volátiles de itinerarios para responder lecturas en milisegundos (QA-R2).
+- Evitar consultas repetitivas a la base de datos principal.
 
-| Driver | Elementos relacionados |
+**Comunicación con almacenamiento**
+- Encapsular las consultas y transacciones con la base de datos relacional.
+- Aislar a los servicios de negocio de los detalles de persistencia.
+
+**Base de datos transaccional**
+- Almacenar de forma permanente y consistente usuarios, viajes y reservas.
+- Actuar como la fuente de verdad definitiva del sistema.
+
+---
+
+## Vista de componentes y conectores
+
+**Usuario**
+- Consultar y gestionar sus viajes desde la web o la app móvil.
+
+**Web / Aplicación móvil**
+- Enviar peticiones REST y renderizar los datos recibidos.
+
+**API Controller**
+- Recibir solicitudes y derivarlas al gestor de caché o a los servicios de dominio.
+
+**Gestor de caché**
+- Interceptar lecturas para servirlas desde memoria cuando estén disponibles.
+
+**Servicio de viajes y reservas**
+- Ejecutar la lógica de negocio, persistir cambios y disparar la invalidación de caché.
+
+**Worker de archivado**
+- Proceso programado que marca viajes como archivados en la base de datos.
+
+**Capa de persistencia**
+- Ejecutar operaciones de lectura y escritura en la base de datos relacional.
+
+**Caché en memoria**
+- Servir datos de lectura rápida con baja latencia.
+
+**Base de datos**
+- Almacenar los registros operativos de forma durable.
+
+---
+
+## Conectores y comunicación entre componentes
+
+| Conector | Responsabilidad |
 |---|---|
-| US-04 y US-05 | API, Gestión de viajes y reservas y Base de datos. |
-| QA-R2 y QA-R3 | Interfaces, API y Comunicación con almacenamiento. |
-| QA-D1 | Despliegue multirregión, redundancia y replicación de datos. |
-| QA-E1 | Distribuidor de solicitudes, Bus de eventos y Procesamiento asíncrono. |
-| QA-U1 | Aplicación móvil y GPS. |
-| QA-U2 | Interfaces web y móvil, con soporte para distintos idiomas y regiones. |
+| **Solicitudes REST (HTTPS)** | Comunicar clientes con la API mediante intercambio síncrono de JSON. |
+| **Acceso a caché** | Permitir lectura y escritura de bajísima latencia en memoria. |
+| **Llamadas internas** | Comunicar el API Controller con los servicios dentro del servidor de aplicaciones. |
+| **Lectura y escritura** | Conectar los servicios y el worker de archivado con la capa de persistencia. |
+| **Acceso a base de datos** | Ejecutar consultas SQL transaccionales sobre la base de datos relacional. |
+| **Invalidación de caché** | Purgar registros en memoria tras una modificación manual confirmada. |
