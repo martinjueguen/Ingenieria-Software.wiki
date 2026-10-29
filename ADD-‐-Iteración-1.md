@@ -1,5 +1,5 @@
 # Paso 2: Establecemos los objetivos de la iteración seleccionando los drivers
-En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos el driver CRN-1 (Definición de la estructura del sistema).
+En esta iteración vamos a definir la arquitecura inicial del sistema, por esto atacaremos el **driver CRN-1** (Definición de la estructura del sistema).
 Para elegir la aquitectura de referencia o estructura general del sistema vamos a tener en cuenta principalmente los atributos de calidad con mayor prioridad:
 
 - QA-R1: Propagación de actualizaciones (H,H)
@@ -232,4 +232,11 @@ Los principales mecanismos de comunicación representados en la vista son los si
 
 # Paso 7: Revisión de los drivers atacados y del logro del objetivo de la iteración
 
-Dado que conseguimos una estructura inicial del sistema (se eligió una arquitectura cliente-servidor con procesamiento asíncrono orientado a eventos), el CRN-1 (Driver atacado en esta iteración) fue conseguido, por lo que el objetivo de la iteración lo fue también. Además, se atacaron parcialmente los drivers: 
+Dado que conseguimos una estructura inicial del sistema (se eligió una arquitectura cliente-servidor con procesamiento asíncrono orientado a eventos), el CRN-1 se considera **completamente cumplido**, por lo que el objetivo de la iteración lo fue también. 
+
+### Estado de los Drivers:
+- **CRN-1 (Estructura general del sistema):** Totalmente satisfecho. Se definieron las capas principales (Cliente, Servidor de Aplicaciones, Datos) y el bus de eventos desacoplado.
+- **QA-R1 (Propagación de actualizaciones):** Parcialmente satisfecho. El desacoplamiento mediante bus de eventos sienta las bases para procesar actualizaciones externas sin trabar al sistema, pero resta diseñar en detalle los conectores y consumidores.
+- **QA-D1 (Caída de una región):** Parcialmente satisfecho. La separación en componentes desacoplados y stateless facilitará su replicación en fases posteriores.
+- **QA-E1 (Pico por disrupción masiva):** Parcialmente satisfecho. El bus de eventos absorbe ráfagas de trabajo pesado, protegiendo a las bases transaccionales.
+- **QA-S2 (Compromiso de acceso al correo):** Parcialmente satisfecho. Se identificó el módulo de seguridad y control de acceso como barrera transversal.
