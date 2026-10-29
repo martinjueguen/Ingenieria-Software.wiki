@@ -122,7 +122,7 @@ Cuando un proveedor externo (API de aerolínea, hotel o correo) no responde o ar
 
 # Paso 6: Vistas e instanciación de elementos y responsabilidades
 
-## Asignación de responsabilidades (Vista de módulos)
+## Vista de módulos
 
 ### Capa 1: Cliente
 
@@ -179,45 +179,6 @@ Cuando un proveedor externo (API de aerolínea, hotel o correo) no responde o ar
 
 **Sistemas de agencias de viaje preferidas**
 - Plataformas externas de soporte al viajero que reciben el contexto estructurado de los problemas notificados por el sistema.
-
----
-
-## Vista de componentes y conectores
-
-**Servidores externos (Correo y APIs de viajes)**
-- Emitir confirmaciones y cambios de reservas hacia el sistema.
-
-**Adaptador de integración externa**
-- Recibir datos externos, traducir al modelo canónico y publicar mensajes en las colas de eventos.
-
-**Servicio de filtrado de correo**
-- Interceptar correos, validar la whitelist y descartar correspondencia no autorizada.
-
-**Almacén seguro de tokens**
-- Proporcionar las credenciales cifradas necesarias para autenticarse ante los proveedores de correo.
-
-**Cola de eventos de ingesta (Bus de eventos)**
-- Retener temporalmente las actualizaciones y correos pendientes de procesamiento.
-
-**Worker de extracción y normalización**
-- Procesar en paralelo los mensajes encolados, transformar los datos a reservas canónicas e interactuar con el dominio.
-
-**Servicio de viajes y reservas**
-- Recibir las reservas procesadas, persistirlas en la base de datos y forzar la invalidación de la caché de itinerarios.
-
-**Adaptador de agencia preferida**
-- Despachar el reporte de contingencia hacia la agencia elegida por el viajero.
-
----
-
-| Conector | Responsabilidad |
-|---|---|
-| **HTTPS** | Conectar el Servicio de Filtrado con los servidores de correo usando tokens de alcance restringido. |
-| **APIs externas (REST/SOAP)** | Comunicar los adaptadores con las APIs de aerolíneas, hoteles y agencias de viaje. |
-| **Mensajería asíncrona (Colas)** | Transportar eventos y correos pendientes de forma persistente hacia los suscriptores de extracción. |
-| **Acceso a credenciales cifradas** | Leer y escribir tokens de acceso sobre el almacén de seguridad mediante canales locales protegidos. |
-| **Eventos internos de dominio** | Entregar las reservas normalizadas desde los publicadores hacia el Servicio de Viajes y Reservas. |
-| **Reintentos programados** | Reencolar solicitudes fallidas aplicando retroceso exponencial tras errores de APIs externas. |
 
 ---
 
