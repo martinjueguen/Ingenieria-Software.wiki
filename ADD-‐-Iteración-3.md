@@ -69,7 +69,7 @@ La recepción de eventos externos (webhooks de aerolíneas o sondeo periódico d
 
 ## Concepto 3: Filtrado previo por Whitelist y gestión de credenciales con mínimo privilegio
 
-Para garantizar la privacidad y la seguridad en el acceso a las casillas de correo, el sistema se conecta mediante el protocolo OAuth 2.0 solicitando únicamente alcance de solo lectura (*read-only*). Las credenciales y tokens de acceso se almacenan cifrados en reposo. Durante el escaneo, el sistema evalúa en primer término una lista blanca (*whitelist*) configurable por el usuario (US-02); los correos cuyo remitente no coincida con un dominio autorizado se descartan de inmediato sin examinar su asunto ni su cuerpo.
+Para garantizar la privacidad y la seguridad en el acceso a las casillas de correo, el sistema se conecta solicitando únicamente alcance de solo lectura (*read-only*). Las credenciales y tokens de acceso se almacenan cifrados en reposo. Durante el escaneo, el sistema evalúa en primer término una lista blanca (*whitelist*) configurable por el usuario (US-02); los correos cuyo remitente no coincida con un dominio autorizado se descartan de inmediato sin examinar su asunto ni su cuerpo.
 
 ### Pros:
 - **Protección estricta de la privacidad:** Ningún correo personal fuera de los remitentes autorizados es analizado ni almacenado.
