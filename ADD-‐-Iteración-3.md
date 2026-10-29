@@ -120,9 +120,107 @@ Cuando un proveedor externo (API de aerolínea, hotel o correo) no responde o ar
 | **Implementar mecanismos de captura de excepciones y reintento con retroceso exponencial para APIs externas.** | Los servicios de terceros suelen sufrir caídas temporales o demoras en sus respuestas. Capturar los errores de comunicación y reintentar la operación de forma espaciada evita que la falla de un proveedor externo bloquee las operaciones del sistema, manteniendo la última información conocida visible en el panel del usuario y reconciliando los datos pendientes de forma automática tan pronto como el proveedor se restablece. |
 | **Crear un módulo adaptador de salida hacia agencias de viaje preferidas.** | Permite asistir al usuario ante cancelaciones o contingencias imprevistas transmitiendo de forma directa el contexto estructurado de su reserva al soporte de su agencia elegida. Encapsular esta conexión en un adaptador específico simplifica el enlace con distintas plataformas de agencias turísticas sin alterar la lógica de presentación del panel. |
 
-# Paso 6: Vistas e instanciación de elementos y responsabilidaes
+# Paso 6: Vistas e instanciación de elementos y responsabilidades
 
+En esta iteración se refinan la capa de integración externa, el bus de eventos y los mecanismos de seguridad asociados a la ingesta.
 
+## Asignación de responsabilidades (Vista de módulos)
 
+### Capa 1: Cliente
+
+**Interfaz web y aplicación móvil**
+- Proveer la interfaz para que el usuario vincule su casilla de correo y configure su lista de remitentes seguros (*whitelist*).
+- Permitir al viajero seleccionar su agencia de viajes preferida y disparar solicitudes de soporte adjuntando el contexto del itinerario afectado.
+- Indicar visualmente la fecha y hora de la última actualización de cada reserva.
+
+### Capa 2: Servidor de aplicaciones
+
+**Adaptadores de proveedores turísticos**
+- Consumir las APIs externas de aerolíneas, hoteles y rentadoras de vehículos.
+- consultar cambios de estado en las reservas externas.
+- Transformar las respuestas de proveedores al modelo canónico de reserva del sistema
+- Notificar errores de comunicación y gestionar los reintentos automáticos.
+
+**Servicio de escaneo y filtrado de correo**
+- Conectarse periódicamente a los servidores de correo autorizados.
+- Evaluar los encabezados de los correos recibidos contra la lista de remitentes seguros (*whitelist*).
+- Descartar correos personales no autorizados y remitir únicamente los correos turísticos a la cola de extracción.
+
+**Motor de extracción y parsing**
+- Consumir los correos filtrados desde la cola de mensajería.
+- Identificar y extraer datos relevantes de las reservas (códigos de reserva, fechas, números de vuelo, nombres de hotel).
+- Convertir la información extraída al formato canónico y remitirla al Servicio de Reservas para su persistencia.
+
+**Conector de agencia preferida**
+- Recibir solicitudes de asistencia iniciadas por el usuario ante inconvenientes con su viaje.
+- Empaquetar el itinerario, las reservas afectadas y sus códigos de confirmación en el formato requerido por la agencia.
+- Transmitir la información al canal de soporte oficial de la agencia de viajes del usuario.
+
+**Gestor de tokens y seguridad de ingesta**
+- Custodiar los tokens de acceso vinculados a los correos de los usuarios.
+- Asegurar que los tokens solicitados tengan alcance estricto de solo lectura (*read-only*).
+- Gestionar la revocación inmediata de accesos ante detección de anomalías o solicitud del usuario.
+
+### Capa 3: Datos
+
+**Almacén de tokens y listas blancas**
+- Almacenar de forma cifrada en reposo los tokens de autenticación de las cuentas de correo vinculadas.
+- Persistir las reglas de filtrado y las listas de remitentes autorizados configuradas por cada usuario.
+
+**Bus de eventos (Colas de ingesta)**
+- Proveer colas persistentes dedicadas para mensajes de correo pendientes de análisis y actualizaciones recibidas de aerolíneas/hoteles.
+- Garantizar la entrega confiable de mensajes a los trabajadores en segundo plano evitando pérdida de datos ante caídas.
+
+### Sistemas externos
+
+**Servidores de correo electrónico**
+- Servidores externos (ej. Gmail, Outlook) que proveen acceso a la bandeja mediante APIs seguras bajo autorización del usuario.
+
+**APIs de aerolíneas, hoteles y arrendadoras**
+- Interfaces oficiales de proveedores turísticos que informan cancelaciones, reprogramaciones o emisiones de pasajes.
+
+**Sistemas de agencias de viaje preferidas**
+- Plataformas externas de soporte al viajero que reciben el contexto estructurado de los problemas notificados por el sistema.
+
+---
+
+## Vista de componentes y conectores
+
+**Servidores externos (Correo y APIs de viajes)**
+- Emitir confirmaciones y cambios de reservas hacia el sistema.
+
+**Adaptador de integración externa**
+- Recibir datos externos, traducir al modelo canónico y publicar mensajes en las colas de eventos.
+
+**Servicio de filtrado de correo**
+- Interceptar correos, validar la whitelist y descartar correspondencia no autorizada.
+
+**Almacén seguro de tokens**
+- Proporcionar las credenciales cifradas necesarias para autenticarse ante los proveedores de correo.
+
+**Cola de eventos de ingesta (Bus de eventos)**
+- Retener temporalmente las actualizaciones y correos pendientes de procesamiento.
+
+**Worker de extracción y normalización**
+- Procesar en paralelo los mensajes encolados, transformar los datos a reservas canónicas e interactuar con el dominio.
+
+**Servicio de viajes y reservas**
+- Recibir las reservas procesadas, persistirlas en la base de datos y forzar la invalidación de la caché de itinerarios.
+
+**Adaptador de agencia preferida**
+- Despachar el reporte de contingencia hacia la agencia elegida por el viajero.
+
+---
+
+| Conector | Responsabilidad |
+|---|---|
+| **HTTPS** | Conectar el Servicio de Filtrado con los servidores de correo usando tokens de alcance restringido. |
+| **APIs externas (REST/SOAP)** | Comunicar los adaptadores con las APIs de aerolíneas, hoteles y agencias de viaje. |
+| **Mensajería asíncrona (Colas)** | Transportar eventos y correos pendientes de forma persistente hacia los suscriptores de extracción. |
+| **Acceso a credenciales cifradas** | Leer y escribir tokens de acceso sobre el almacén de seguridad mediante canales locales protegidos. |
+| **Eventos internos de dominio** | Entregar las reservas normalizadas desde los publicadores hacia el Servicio de Viajes y Reservas. |
+| **Reintentos programados** | Reencolar solicitudes fallidas aplicando retroceso exponencial tras errores de APIs externas. |
+
+---
 # Paso 7: Revisión de los drivers atacados y del logro del objetivo de la iteración
 
