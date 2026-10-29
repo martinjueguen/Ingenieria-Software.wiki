@@ -118,3 +118,92 @@ Para cumplir con la operación internacional en múltiples idiomas, monedas y fo
 ### Drivers afectados:
 - **QA-U2 (Nueva región o idioma):** Incorporación de idiomas sin tocar el núcleo.
 
+# Paso 5: Registrar decisiones de diseño
+
+| Decisión de diseño y ubicación | Justificación |
+|---|---|
+| **Implementar un despliegue multirregión en esquema Activo-Pasivo Caliente con balanceador DNS geográfico.** | Una interrupción masiva del centro de datos principal dejaría a millones de viajeros sin acceso a sus itinerarios en momentos críticos de viaje. Desplegar una réplica completa en una segunda región geográfica y conmutar el tráfico de forma automática mediante GeoDNS ante la detección de anomalías asegura que la indisponibilidad no planificada acumulada no supere los 5 minutos mensuales, satisfaciendo el requerimiento de alta disponibilidad global. |
+| **Configurar autoescalado horizontal basado en métricas para la capa de API y los trabajadores de eventos.** | El tráfico del sistema sufre picos estacionales previsibles (jueves a lunes) y ráfagas impredecibles del 300% por disrupciones climáticas. Hacer que las instancias de la API y los workers de ingesta sean elásticos permite multiplicar dinámicamente los recursos de procesamiento en minutos, garantizando que el sistema absorba la concurrencia masiva sin exceder los 1.5 segundos de latencia ni degradar el servicio. |
+| **Crear un Almacén Analítico (Data Warehouse) segregado de la base transaccional con sincronización asíncrona.** | Las consultas de tendencias comerciales y cancelaciones que requiere el equipo de monetización demandan escaneos masivos sobre millones de registros históricos. Ejecutar estas cargas de trabajo en un almacén analítico dedicado evita la saturación de conexiones y contención de CPU en la base transaccional, garantizando que la monetización de datos no degrade las operaciones interactivas de los 2 millones de usuarios activos. |
+| **Implementar listas de control de acceso explícitas para la compartición de itinerarios en el módulo de seguridad.** | Los datos de viaje constituyen información personal altamente sensible. Restringir la visualización de los viajes compartidos a personas designadas mediante una verificación de identidad y autorización a nivel de registro impide que atacantes o terceros no autorizados puedan acceder a ubicaciones o fechas de traslado, garantizando un bloqueo total de visualizaciones indebidas. |
+| **Adoptar almacenamiento temporal estándar en UTC y paquetes de localización externos.** | La internacionalización del sistema exige atender a usuarios en diferentes idiomas, monedas y husos horarios. Mantener los registros temporales internamente en UTC y externalizar las traducciones y formatos en archivos de configuración permite adaptar la plataforma a nuevos mercados internacionales en menos de una semana sin modificar el código fuente del núcleo. |
+
+---
+
+# Paso 6: Vistas e instanciación de elementos y responsabilidades
+
+## Asignación de responsabilidades (Vista de módulos)
+
+### Capa 1: Cliente
+- **Interfaz web y móvil internacionalizada:** Detectar la configuración regional del viajero, renderizar textos en su idioma nativo, mostrar conversiones de moneda y calcular horas en el huso horario local.
+- **Módulo de compartición segura:** Proveer la interfaz para que el propietario del viaje ingrese los correos de las personas designadas con permiso para ver su itinerario.
+
+### Capa 2: Servidor de aplicaciones
+- **Controlador de autorización de itinerarios:** Verificar si el usuario que solicita un viaje es el propietario o un invitado autorizado en la lista de compartición antes de entregar los datos.
+- **Exportador analítico asíncrono:** Proceso desacoplado que extrae periódicamente eventos de viajes y cambios de reservas para consolidarlos en el almacén analítico.
+- **Servicios elásticos (API y Workers):** Componentes sin estado preparados para escalar horizontalmente de forma automática según la demanda de tráfico.
+
+### Capa 3: Datos
+- **Base de datos operacional (OLTP):** Base de datos relacional replicada entre regiones que gestiona las transacciones de los usuarios en tiempo real.
+- **Almacén de datos analítico (OLAP):** Base de datos columnar optimizada para consultas pesadas de agregación, reportes históricos y analítica de monetización.
+- **Registro de auditoría de accesos:** Almacén seguro donde se asientan todos los accesos e intentos denegados a itinerarios compartidos.
+
+---
+
+
+### Responsabilidades de los nodos de infraestructura:
+- **Global Traffic Manager (GeoDNS):** Punto de entrada global. Realiza chequeos de salud periódicos a las regiones y conmuta las peticiones a la región secundaria si la primaria falla.
+- **Balanceador de carga regional (ALB):** Distribuye el tráfico entrante de forma uniforme entre los múltiples nodos de la API disponibles.
+- **Grupo de autoescalado de APIs:** Conjunto elástico de servidores web/API que añade o quita instancias según la carga de CPU y tráfico.
+- **Grupo de autoescalado de Workers:** Conjunto elástico de consumidores que procesa colas de mensajes escalando según la cantidad de tareas pendientes.
+- **Clúster de Base de Datos Transaccional:** Motor primario en la región activa que replica continuamente los cambios hacia la réplica en la región secundaria.
+- **Almacén Analítico (Data Warehouse):** Infraestructura de datos aislada para soportar consultas de negocio y algoritmos de monetización.
+
+---
+
+## Conectores y comunicación entre componentes
+
+| Conector | Responsabilidad |
+|---|---|
+| **Enrutamiento GeoDNS / Heartbeat** | Dirigir el tráfico del cliente a la región saludable más cercana y detectar caídas regionales mediante pings continuos. |
+| **Balanceo HTTP/HTTPS** | Conectar los clientes con las instancias operativas de la API distribuyendo la carga de conexiones concurrentes. |
+| **Replicación entre regiones** | Sincronizar de forma continua las transacciones de la base de datos primaria hacia la región secundaria para garantizar failover con 0 pérdidas de reservas confirmadas. |
+| **Pipeline ETL / Eventos analíticos** | Transportar datos de reservas consolidados desde el entorno transaccional hacia el almacén analítico de forma asíncrona. |
+| **Consultas SQL Analíticas** | Canal dedicado para que los analistas ejecuten reportes pesados sobre el Data Warehouse sin interferir con la base operativa. |
+
+---
+
+# Paso 7: Revisión final de todos los drivers del sistema
+
+Con la finalización de esta cuarta iteración, **se da por concluido el diseño de la arquitectura para el sistema TROTAMUNDOS**. 
+
+### Matriz de Cumplimiento Global:
+
+| Categoría | Identificador y Nombre | Iteración donde se resolvió | Estado Final |
+|---|---|:---:|:---:|
+| **Requerimientos Funcionales** | **US-01:** Procesamiento de Correo | Iteración 3 | **Completamente Satisfecho** |
+| | **US-02:** Filtros y Whitelist de Correo | Iteración 3 | **Completamente Satisfecho** |
+| | **US-03:** Integración con APIs de Terceros | Iteración 3 | **Completamente Satisfecho** |
+| | **US-04:** Gestión Manual de Reservas | Iteración 2 | **Completamente Satisfecho** |
+| | **US-05:** Ciclo de Vida del Viaje (Archivado) | Iteración 2 | **Completamente Satisfecho** |
+| | **US-06:** Soporte con Agencia Preferida | Iteración 3 | **Completamente Satisfecho** |
+| | **US-07:** Analítica de Datos y Monetización | **Iteración 4** | **Completamente Satisfecho** |
+| **Atributos de Calidad** | **QA-R1:** Propagación de actualizaciones ($\le 5\text{ min}$) | Iteración 3 | **Completamente Satisfecho** |
+| | **QA-R2:** Latencia Web ($\le 800\text{ ms}$) | Iteración 2 | **Completamente Satisfecho** |
+| | **QA-R3:** Primer despliegue móvil ($\le 1.4\text{ s}$) | Iteración 2 | **Completamente Satisfecho** |
+| | **QA-D1:** Caída de una región ($\le 5\text{ min/mes}$) | **Iteración 4** | **Completamente Satisfecho** |
+| | **QA-D2:** Falla de un proveedor externo | Iteración 3 | **Completamente Satisfecho** |
+| | **QA-E1:** Pico por disrupción masiva (+300% carga) | **Iteración 4** | **Completamente Satisfecho** |
+| | **QA-I1:** Nuevo proveedor de viajes ($\le 2\text{ sem}$) | Iteración 3 | **Completamente Satisfecho** |
+| | **QA-I2:** Nuevo correo o red social ($\le 2\text{ sem}$) | Iteración 3 | **Completamente Satisfecho** |
+| | **QA-S1:** Acceso a itinerarios compartidos | **Iteración 4** | **Completamente Satisfecho** |
+| | **QA-S2:** Compromiso de acceso a correo (OAuth) | Iteración 3 | **Completamente Satisfecho** |
+| | **QA-M1:** Nuevo medio de transporte (trenes/micros) | Iteración 2 y 3 | **Completamente Satisfecho** |
+| | **QA-U1:** Interfaz móvil con GPS | Iteración 2 | **Completamente Satisfecho** |
+| | **QA-U2:** Nueva región o idioma | **Iteración 4** | **Completamente Satisfecho** |
+| **Restricciones y Concerns** | **CON-1:** Uso de APIs estándar de turismo | Iteración 3 | **Completamente Satisfecho** |
+| | **CON-2:** Acceso Web y Móvil con GPS | Iteración 1 y 2 | **Completamente Satisfecho** |
+| | **CON-3:** Operación multirregión internacional | **Iteración 4** | **Completamente Satisfecho** |
+| | **CRN-1:** Estructura general del sistema | Iteración 1 | **Completamente Satisfecho** |
+
+**Conclusión:** La arquitectura propuesta satisface la totalidad de los requerimientos de negocio, restricciones de despliegue y atributos de calidad críticos definidos para Trotamundos.
