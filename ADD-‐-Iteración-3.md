@@ -239,3 +239,14 @@ Cuando un proveedor externo (API de aerolínea, hotel o correo) no responde o ar
 
 # Paso 7: Revisión de los drivers atacados y del logro del objetivo de la iteración
 
+- **US-01 (Procesamiento de correos):** Completamente satisfecho. El pipeline asíncrono y los workers extraen reservas automáticamente.
+- **US-02 (Filtros y Whitelist):** Completamente satisfecho. El servicio de filtrado descarta correos que no provengan de remitentes autorizados antes de procesar su contenido.
+- **US-03 (Integración con terceros):** Completamente satisfecho. Los adaptadores específicos normalizan las actualizaciones de aerolíneas y hoteles al modelo canónico.
+- **US-06 (Resolución con agencia preferida):** Completamente satisfecho. Se provee un conector de salida para enviar el contexto del itinerario a la agencia de viajes.
+- **QA-R1 (Propagación de actualizaciones):** Completamente satisfecho. El uso de colas y trabajadores concurrentes (*Queue requests* / *Introduce concurrency*) permite procesar y reflejar las reservas en la app dentro de la ventana de 5 minutos.
+- **QA-I1 y QA-I2 (Interoperabilidad):** Completamente satisfecho. El patrón adaptador (*Use an intermediary*) permite incorporar nuevos proveedores turísticos, medios de transporte o servicios de correo en menos de 2 semanas sin tocar el motor central.
+- **QA-S2 (Compromiso del acceso al correo):** Completamente satisfecho. Se utiliza OAuth de solo lectura (*Limit access*), cifrado en reposo (*Encrypt data*) y descarte temprano por whitelist.
+- **QA-D2 (Falla de proveedor externo):** Completamente satisfecho. Las excepciones se capturan y se aplican reintentos (*Retry*) manteniendo visible la última información conocida.
+- **QA-E1 (Pico por disrupción masiva):** Parcialmente satisfecho. Las colas de mensajería absorben avalanchas de cancelaciones externas sin colapsar el sistema de persistencia.
+- **QA-S1 (Acceso a itinerarios compartidos):** Parcialmente satisfecho. Se consolida el módulo de seguridad para el manejo seguro de identidades y permisos.
+- **QA-M1 (Nuevo medio de transporte):** Parcialmente satisfecho. El modelo canónico de reserva y los adaptadores facilitan conectar proveedores de micros o trenes.
