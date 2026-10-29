@@ -172,7 +172,7 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 ### Diagrama de componentes y conectores
 
 [Diagrama de componentes y conectores](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)  
-<img width="611" height="1634" alt="image" src="https://github.com/user-attachments/assets/d0bafa80-2d2f-4447-bb4c-edd1911d5eed" />  
+<img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/d0bafa80-2d2f-4447-bb4c-edd1911d5eed" />  
 
 **Usuario**
 - Interactuar con Trotamundos a través de la interfaz web o la aplicación móvil.
