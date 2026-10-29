@@ -1,6 +1,7 @@
 # Diagrama de modulos 
 
-<img width="857" height="1165" alt="image" src="https://github.com/user-attachments/assets/8f0f3884-ddbd-4040-be69-59f9a28ff98d" />  
+<img width="830" height="1204" alt="image" src="https://github.com/user-attachments/assets/1601899e-5a28-41bd-9166-9b1dfdcacd13" />
+
 
 Diagrama que muesta como sera la integracion con servicios externos, el prosesamiento asincrono y la verificacion de correos por whitelist.  
 
