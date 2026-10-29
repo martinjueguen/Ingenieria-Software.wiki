@@ -119,8 +119,9 @@ En lugar de evaluar si un viaje debe archivarse al momento exacto en que un usua
 # Paso 6: Vistas e instanciación de elementos y responsabilidades
 
 [Diagrama de modulos](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-2-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)  
-<img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/dd67de54-fb2b-4e81-82bf-1c1c3a409db4" />  
+
 [Diagrama de componentes y conectores](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-2-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)  
+<img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/dd67de54-fb2b-4e81-82bf-1c1c3a409db4" />  
 
 
 
