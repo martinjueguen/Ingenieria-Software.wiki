@@ -124,4 +124,53 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 | **Separar los textos y las configuraciones regionales de la lógica de la aplicación.** | Facilita incorporar nuevos idiomas y adaptar la aplicación a diferentes regiones sin modificar de manera general la lógica de negocio. |
 | **Permitir el acceso al GPS desde la aplicación móvil.** | Habilita funcionalidades basadas en la ubicación del usuario, respetando los permisos otorgados y las capacidades del dispositivo. |
 
+# Paso 6: Vistas e instanciación de elementos y responsabilidades
 
+En esta iteración refinaremos las vistas de la iteración 1, manteniendo la arquitectura cliente-servidor con procesamiento asíncrono orientado a eventos.
+
+## 6.1. Vista de módulos
+
+**Capa 1: Cliente**
+- **Interfaz web:** consultar y administrar viajes y reservas, optimizando la carga inicial y adaptando los formatos a cada región.
+- **Aplicación móvil:** ofrecer las mismas funcionalidades, optimizar la carga inicial y permitir el acceso al GPS con autorización del usuario.
+
+**Capa 2: Servidor de aplicaciones**
+- **API / Acceso al sistema:** recibir solicitudes, validarlas y derivarlas a los módulos correspondientes.
+- **Gestión de viajes y reservas:** crear, consultar, modificar y eliminar reservas; agruparlas por viaje y archivar los viajes completados.
+- **Bus de eventos:** distribuir mensajes para su procesamiento asíncrono.
+- **Procesamiento asíncrono:** ejecutar tareas en segundo plano y permitir aumentar la cantidad de consumidores ante picos de demanda.
+- **Integración con servicios externos:** comunicarse con proveedores turísticos y servicios de correo mediante sus APIs.
+
+**Capa 3: Datos**
+- **Comunicación con almacenamiento:** centralizar las operaciones de lectura y escritura.
+- **Base de datos:** almacenar usuarios, viajes y reservas, contemplando mecanismos de replicación para mejorar la disponibilidad.
+
+## 6.2. Vista de componentes y conectores
+
+Se mantienen los componentes principales de la iteración anterior, con las siguientes responsabilidades:
+
+- **Web / Aplicación móvil:** enviar solicitudes y presentar resultados.
+- **Distribuidor de solicitudes:** distribuir las solicitudes entre las instancias disponibles del servidor.
+- **Servidor de aplicaciones:** ejecutar la lógica de negocio y acceder a los datos.
+- **Integraciones externas:** comunicarse con los proveedores.
+- **Bus de eventos y procesamiento en segundo plano:** distribuir y procesar tareas de manera asíncrona y concurrente.
+- **Comunicación con almacenamiento y base de datos:** persistir y recuperar la información.
+
+Los componentes se comunican mediante solicitudes y respuestas, APIs externas, eventos y operaciones de lectura y escritura.
+
+## 6.3. Vista de despliegue
+
+Se propone desplegar el sistema en **dos regiones**, cada una con instancias del servidor de aplicaciones, bus de eventos, procesamiento en segundo plano y acceso a los datos.
+Un distribuidor de solicitudes enviará el tráfico a las instancias disponibles. Se deberán definir los mecanismos de replicación de datos y recuperación del bus de eventos para afrontar la caída de una región.
+Esta propuesta busca mejorar la disponibilidad y soportar picos de demanda, aunque su funcionamiento deberá validarse mediante el diseño detallado del despliegue.
+
+## 6.4. Relación con los drivers
+
+| Driver | Elementos relacionados |
+|---|---|
+| US-04 y US-05 | API, Gestión de viajes y reservas y Base de datos. |
+| QA-R2 y QA-R3 | Interfaces, API y Comunicación con almacenamiento. |
+| QA-D1 | Despliegue multirregión, redundancia y replicación de datos. |
+| QA-E1 | Distribuidor de solicitudes, Bus de eventos y Procesamiento asíncrono. |
+| QA-U1 | Aplicación móvil y GPS. |
+| QA-U2 | Interfaces web y móvil, con soporte para distintos idiomas y regiones. |
