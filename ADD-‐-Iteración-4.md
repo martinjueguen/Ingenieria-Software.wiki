@@ -136,6 +136,7 @@ Para cumplir con la operación internacional en múltiples idiomas, monedas y fo
 
 ### Diagrama de despliegue
 [Diagrama de despliegue](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-4-%E2%80%90-Diagramas#diagrama-de-componentes)
+<img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/6959a18d-c613-43c4-8c56-0fceddabc779" />
 
 
 ### Capa 1: Cliente
