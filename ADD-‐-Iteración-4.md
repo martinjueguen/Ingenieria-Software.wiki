@@ -132,6 +132,8 @@ Para cumplir con la operación internacional en múltiples idiomas, monedas y fo
 
 # Paso 6: Vistas e instanciación de elementos y responsabilidades
 
+[Diagrama de despliegue](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-4-%E2%80%90-Diagramas#diagrama-de-componentes)
+
 ## Asignación de responsabilidades (Vista de módulos)
 
 ### Capa 1: Cliente
