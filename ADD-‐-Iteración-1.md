@@ -90,10 +90,6 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 [Diagrama de modulos](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-modulos)  
 <img width="99" height="152" alt="Diagrama_de_modulos_iteracion_1" src="https://github.com/user-attachments/assets/06e6493d-1eae-4426-8af8-1f6174211439" />  
 
-[Diagrama de componentes y conectores](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)  
-<img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/cb0ce4c4-bb33-4d74-9919-dd63876df5f1" />
-
-
 ## Asignación de responsabilidades
 
 ### Capa 1: Cliente
@@ -174,6 +170,7 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 ---
 
 [Diagrama de componentes y conectores](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)
+<img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/cb0ce4c4-bb33-4d74-9919-dd63876df5f1" />
 
 **Usuario**
 - Interactuar con Trotamundos a través de la interfaz web o la aplicación móvil.
