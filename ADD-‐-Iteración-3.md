@@ -124,6 +124,8 @@ Cuando un proveedor externo (API de aerolínea, hotel o correo) no responde o ar
 
 ## Vista de módulos
 
+[Diagrama de modulos](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-3-%E2%80%90-Diagramas#diagrama-de-modulos)  
+
 ### Capa 1: Cliente
 
 **Interfaz web y aplicación móvil**
