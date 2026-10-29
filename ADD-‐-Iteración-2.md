@@ -159,7 +159,7 @@ En lugar de evaluar si un viaje debe archivarse al momento exacto en que un usua
 
 ### Diagrama de componentes y conectores
 
-[Diagrama de componentes y conectores](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-2-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)
+[Diagrama de componentes y conectores](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-2-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)  
 <img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/b51d88d5-bbbb-4e1d-9b57-66be2f0798c0" />  
 
 **Web / Aplicación móvil**
