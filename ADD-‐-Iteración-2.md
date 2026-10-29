@@ -37,9 +37,9 @@ Se divide el módulo general de "Gestión de viajes y reservas" en tres submódu
 - **Encapsular (*Encapsulate*):** oculta la estructura interna de cómo se almacena o agrupa un itinerario detrás de interfaces bien definidas.
 
 ### Drivers afectados:
-- **US-04 (Gestión manual de reservas):** *Seleccionado.* Resuelve la creación, edición y eliminación de reservas individuales.
-- **US-05 (Ciclo de vida del viaje):** *Seleccionado.* Otorga un componente exclusivo para agrupar y manejar los estados del viaje.
-- **QA-M1 (Nuevo medio de transporte):** *No seleccionado para esta iteración.* Se ve favorecido, ya que al encapsular los tipos de reserva será más fácil agregar nuevos medios en el futuro.
+- **US-04 (Gestión manual de reservas):** Resuelve la creación, edición y eliminación de reservas individuales.
+- **US-05 (Ciclo de vida del viaje):** Otorga un componente exclusivo para agrupar y manejar los estados del viaje.
+- **QA-M1 (Nuevo medio de transporte):** Se ve favorecido, ya que al encapsular los tipos de reserva será más fácil agregar nuevos medios en el futuro.
 
 ---
 
@@ -60,8 +60,8 @@ Se introduce un componente de almacenamiento temporal en memoria (*in-memory cac
 - **Reducir la sobrecarga computacional (*Reduce computational overhead*):** evita procesar repetidamente las relaciones entre viajes y reservas para solicitudes de solo lectura.
 
 ### Drivers afectados:
-- **QA-R2 (Latencia web):** *Seleccionado.* Es la táctica principal para asegurar que el panel web cargue en menos de 800 ms.
-- **QA-E1 (Pico por disrupción masiva):** *No seleccionado para esta iteración.* Se ve favorecido porque la caché amortigua la avalancha de lecturas simultáneas ante cancelaciones o contingencias climáticas.
+- **QA-R2 (Latencia web):** Es la táctica principal para asegurar que el panel web cargue en menos de 800 ms.
+- **QA-E1 (Pico por disrupción masiva):** Se ve favorecido porque la caché amortigua la avalancha de lecturas simultáneas ante cancelaciones o contingencias climáticas.
 
 ---
 
@@ -82,8 +82,8 @@ Se diseña un recurso específico y ligero en la API para clientes móviles (*Tr
 - **Reducir la sobrecarga computacional (*Reduce computational overhead*):** elimina el cálculo y serialización de campos no visualizados en la pantalla inicial de la app móvil.
 
 ### Drivers afectados:
-- **QA-R3 (Primer despliegue en móvil):** *Seleccionado.* Es la clave para lograr el *First-contentful paint* en menos de 1.4 segundos en conexiones móviles.
-- **QA-U1 (Interfaz móvil con GPS):** *No seleccionado para esta iteración.* Se ve favorecido al tener rápidamente disponible en memoria del celular el próximo destino a geolocalizar.
+- **QA-R3 (Primer despliegue en móvil):** Es la clave para lograr el *First-contentful paint* en menos de 1.4 segundos en conexiones móviles.
+- **QA-U1 (Interfaz móvil con GPS):** Se ve favorecido al tener rápidamente disponible en memoria del celular el próximo destino a geolocalizar.
 
 ---
 
@@ -103,8 +103,8 @@ En lugar de evaluar si un viaje debe archivarse al momento exacto en que un usua
 - **Diferir vinculación / procesamiento (*Defer binding / Asynchronous execution*):** pospone la actualización del estado del ciclo de vida separándola de las operaciones interactivas del usuario.
 
 ### Drivers afectados:
-- **US-05 (Ciclo de vida del viaje):** *Seleccionado.* Resuelve el archivado automático de viajes finalizados.
-- **QA-R2 (Latencia web):** *Seleccionado.* Protege el tiempo de respuesta al no mezclar tareas de mantenimiento con las lecturas interactivas del usuario.
+- **US-05 (Ciclo de vida del viaje):** Resuelve el archivado automático de viajes finalizados.
+- **QA-R2 (Latencia web):** Protege el tiempo de respuesta al no mezclar tareas de mantenimiento con las lecturas interactivas del usuario.
 
 # Paso 5: Registrar decisiones de diseño
 
