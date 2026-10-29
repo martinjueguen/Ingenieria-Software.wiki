@@ -177,7 +177,6 @@ Para cumplir con la operación internacional en múltiples idiomas, monedas y fo
 
 # Paso 7: Revisión final de todos los drivers del sistema
 
-Con la finalización de esta cuarta iteración, **se da por concluido el diseño de la arquitectura para el sistema TROTAMUNDOS**. 
 
 ### Matriz de Cumplimiento Global:
 
