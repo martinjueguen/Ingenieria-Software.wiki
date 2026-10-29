@@ -223,7 +223,7 @@ Cuando un proveedor externo (API de aerolínea, hotel o correo) no responde o ar
 
 ## Diagrama de Secuencia
 
-[Diagrama de secuencia](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-3-%E2%80%90-Diagramas#diagrama-de-secuencia)  
+[Diagrama de secuencia](https://miro.com/app/board/uXjVHyXrEn0=/?moveToWidget=3458764688887086289&cot=14)  
 <img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/14b21ed0-01b3-413f-99d9-49b14e393b40" />  
 
 1. **Sondeo seguro y autorización mínima (Pasos 1 a 4):**  
