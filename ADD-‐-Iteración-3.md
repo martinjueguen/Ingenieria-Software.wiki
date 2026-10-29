@@ -225,7 +225,7 @@ En esta iteración se refinan la capa de integración externa, el bus de eventos
 
 ## Diagrama de Secuencia
 
-[Diagrama de secuencia]()
+[Diagrama de secuencia](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-3-%E2%80%90-Diagramas#diagrama-de-secuencia)
 
 1. **Sondeo seguro y autorización mínima (Pasos 1 a 4):**  
    El *Servicio de Escaneo* consulta las credenciales del usuario almacenadas de forma cifrada en reposo (*Encrypt data*) y utiliza un token  con alcance restringido a solo lectura (*Limit access*).
