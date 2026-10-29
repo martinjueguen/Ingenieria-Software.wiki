@@ -138,7 +138,6 @@ Para cumplir con la operación internacional en múltiples idiomas, monedas y fo
 [Diagrama de despliegue](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-4-%E2%80%90-Diagramas#diagrama-de-componentes)  
 <img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/6959a18d-c613-43c4-8c56-0fceddabc779" />  
 
-
 ### Capa 1: Cliente
 - **Interfaz web y móvil internacionalizada:** Detectar la configuración regional del viajero, renderizar textos en su idioma nativo, mostrar conversiones de moneda y calcular horas en el huso horario local.
 - **Módulo de compartición segura:** Proveer la interfaz para que el propietario del viaje ingrese los correos de las personas designadas con permiso para ver su itinerario.
@@ -180,9 +179,6 @@ Para cumplir con la operación internacional en múltiples idiomas, monedas y fo
 
 # Paso 7: Revisión final de todos los drivers del sistema
 
-
-### Matriz de Cumplimiento Global:
-
 | Categoría | Identificador y Nombre | Iteración donde se resolvió | Estado Final |
 |---|---|:---:|:---:|
 | **Requerimientos Funcionales** | **US-01:** Procesamiento de Correo | Iteración 3 | **Completamente Satisfecho** |
@@ -192,14 +188,14 @@ Para cumplir con la operación internacional en múltiples idiomas, monedas y fo
 | | **US-05:** Ciclo de Vida del Viaje (Archivado) | Iteración 2 | **Completamente Satisfecho** |
 | | **US-06:** Soporte con Agencia Preferida | Iteración 3 | **Completamente Satisfecho** |
 | | **US-07:** Analítica de Datos y Monetización | **Iteración 4** | **Completamente Satisfecho** |
-| **Atributos de Calidad** | **QA-R1:** Propagación de actualizaciones ($\le 5\text{ min}$) | Iteración 3 | **Completamente Satisfecho** |
-| | **QA-R2:** Latencia Web ($\le 800\text{ ms}$) | Iteración 2 | **Completamente Satisfecho** |
-| | **QA-R3:** Primer despliegue móvil ($\le 1.4\text{ s}$) | Iteración 2 | **Completamente Satisfecho** |
-| | **QA-D1:** Caída de una región ($\le 5\text{ min/mes}$) | **Iteración 4** | **Completamente Satisfecho** |
+| **Atributos de Calidad** | **QA-R1:** Propagación de actualizaciones | Iteración 3 | **Completamente Satisfecho** |
+| | **QA-R2:** Latencia Web | Iteración 2 | **Completamente Satisfecho** |
+| | **QA-R3:** Primer despliegue móvil | Iteración 2 | **Completamente Satisfecho** |
+| | **QA-D1:** Caída de una región | **Iteración 4** | **Completamente Satisfecho** |
 | | **QA-D2:** Falla de un proveedor externo | Iteración 3 | **Completamente Satisfecho** |
 | | **QA-E1:** Pico por disrupción masiva (+300% carga) | **Iteración 4** | **Completamente Satisfecho** |
-| | **QA-I1:** Nuevo proveedor de viajes ($\le 2\text{ sem}$) | Iteración 3 | **Completamente Satisfecho** |
-| | **QA-I2:** Nuevo correo o red social ($\le 2\text{ sem}$) | Iteración 3 | **Completamente Satisfecho** |
+| | **QA-I1:** Nuevo proveedor de viajes | Iteración 3 | **Completamente Satisfecho** |
+| | **QA-I2:** Nuevo correo o red social | Iteración 3 | **Completamente Satisfecho** |
 | | **QA-S1:** Acceso a itinerarios compartidos | **Iteración 4** | **Completamente Satisfecho** |
 | | **QA-S2:** Compromiso de acceso a correo (OAuth) | Iteración 3 | **Completamente Satisfecho** |
 | | **QA-M1:** Nuevo medio de transporte (trenes/micros) | Iteración 2 y 3 | **Completamente Satisfecho** |
@@ -209,5 +205,3 @@ Para cumplir con la operación internacional en múltiples idiomas, monedas y fo
 | | **CON-2:** Acceso Web y Móvil con GPS | Iteración 1 y 2 | **Completamente Satisfecho** |
 | | **CON-3:** Operación multirregión internacional | **Iteración 4** | **Completamente Satisfecho** |
 | | **CRN-1:** Estructura general del sistema | Iteración 1 | **Completamente Satisfecho** |
-
-**Conclusión:** La arquitectura propuesta satisface la totalidad de los requerimientos de negocio, restricciones de despliegue y atributos de calidad críticos definidos para Trotamundos.
