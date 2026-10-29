@@ -122,8 +122,6 @@ Cuando un proveedor externo (API de aerolínea, hotel o correo) no responde o ar
 
 # Paso 6: Vistas e instanciación de elementos y responsabilidades
 
-En esta iteración se refinan la capa de integración externa, el bus de eventos y los mecanismos de seguridad asociados a la ingesta.
-
 ## Asignación de responsabilidades (Vista de módulos)
 
 ### Capa 1: Cliente
@@ -225,7 +223,8 @@ En esta iteración se refinan la capa de integración externa, el bus de eventos
 
 ## Diagrama de Secuencia
 
-[Diagrama de secuencia](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-3-%E2%80%90-Diagramas#diagrama-de-secuencia)
+[Diagrama de secuencia](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-3-%E2%80%90-Diagramas#diagrama-de-secuencia)  
+<img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/14b21ed0-01b3-413f-99d9-49b14e393b40" />  
 
 1. **Sondeo seguro y autorización mínima (Pasos 1 a 4):**  
    El *Servicio de Escaneo* consulta las credenciales del usuario almacenadas de forma cifrada en reposo (*Encrypt data*) y utiliza un token  con alcance restringido a solo lectura (*Limit access*).
