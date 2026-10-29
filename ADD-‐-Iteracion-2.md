@@ -35,7 +35,7 @@ Se aplicarán las tácticas de **aumentar la cohesión** y **reducir el acoplami
 - Permite reutilizar la lógica de gestión de reservas desde las interfaces web y móvil.
 - Facilita las pruebas de cada módulo.
 
-## Contras
+### Contras
 
 - Introduce sobrecarga de comunicación entre capas.
 - La separación puede complicar operaciones que necesitan interactuar con varios módulos.
