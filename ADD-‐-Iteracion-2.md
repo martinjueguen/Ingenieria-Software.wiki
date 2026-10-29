@@ -216,3 +216,15 @@ En lugar de evaluar si un viaje debe archivarse al momento exacto en que un usua
 | **Lectura y escritura** | Conectar los servicios y el worker de archivado con la capa de persistencia. |
 | **Acceso a base de datos** | Ejecutar consultas SQL transaccionales sobre la base de datos relacional. |
 | **Invalidación de caché** | Purgar registros en memoria tras una modificación manual confirmada. |
+
+# Paso 7: Revisión de los drivers atacados y del logro del objetivo de la iteración
+
+### Estado de los Drivers:
+- **US-04 (Gestión manual de reservas):** Completamente satisfecho. El Servicio de Reservas permite crear, modificar y dar de baja reservas de forma aislada.
+- **US-05 (Ciclo de vida del viaje):** Completamente satisfecho. El Gestor de Ciclo de Vida archiva los viajes completados sin impacto en la vista principal ni bloqueo en la interacción.
+- **QA-R2 (Latencia Web):** Completamente satisfecho. El uso de caché en memoria (*Maintain multiple copies of data*) y desacoplamiento de lecturas garantiza tiempos de respuesta del backend del orden de decenas de milisegundos bajo condiciones normales.
+- **QA-R3 (Primer despliegue móvil):** Completamente satisfecho. El endpoint de resumen minimiza el tamaño transferido por la red celular (*Reduce computational overhead*), permitiendo que la interfaz móvil pinte de inmediato el contenido útil.
+- **QA-E1 (Pico por disrupción masiva):** Parcialmente satisfecho. La capa de caché amortigua la avalancha de lecturas simultáneas de itinerarios durante contingencias, evitando el colapso de la base de datos transaccional (resta definir el autoescalado y despliegue para completarlo).
+- **QA-M1 (Nuevo medio de transporte):** Parcialmente satisfecho. Al descomponer la lógica y encapsular el Servicio de Reservas (*Increase semantic coherence* / *Encapsulate*), se facilita extender el modelo a trenes o colectivos sin alterar la lógica de agrupación de itinerarios.
+- **CON-2 (Soporte Web y Móvil):** Parcialmente satisfecho. Se adaptaron los contratos y la entrega de datos de la API para ajustarse a las limitaciones de ancho de banda y renderizado de los dispositivos móviles.
+- **QA-U1 (Interfaz móvil con GPS):** Parcialmente satisfecho. Disponer del próximo tramo del itinerario en el resumen inicial del móvil facilita la integración directa con la ubicación GPS del dispositivo.
