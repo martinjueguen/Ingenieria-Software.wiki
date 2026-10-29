@@ -118,22 +118,12 @@ En lugar de evaluar si un viaje debe archivarse al momento exacto en que un usua
 
 # Paso 6: Vistas e instanciación de elementos y responsabilidades
 
+## Asignación de responsabilidades
+
+### Diagrama de modulos
+
 [Diagrama de modulos](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-2-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)  
 <img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/dcaa617f-cf44-4f1e-bcc4-90fd94164697" />  
-[Diagrama de componentes y conectores](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-2-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)  
-<img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/dd67de54-fb2b-4e81-82bf-1c1c3a409db4" />  
-
-## Asignación de responsabilidades (Vista de módulos)
-
-### Capa 1: Cliente
-
-**Interfaz web**
-- Enviar solicitudes de consulta de itinerarios y edición manual de reservas.
-- Mostrar la información consolidada de los viajes en el navegador.
-
-**Aplicación móvil**
-- Solicitar el resumen ligero del próximo viaje para acelerar el primer despliegue.
-- Permitir la gestión manual de reservas y solicitar detalles completos bajo demanda.
 
 ### Capa 2: Servidor de aplicaciones
 
@@ -155,32 +145,22 @@ En lugar de evaluar si un viaje debe archivarse al momento exacto en que un usua
 - Revisar periódicamente las fechas de fin de viaje y archivarlos automáticamente (US-05).
 - Ejecutar el archivado en segundo plano sin bloquear las consultas de los usuarios.
 
+### Capa 3: Datos
+
 **Gestor de caché**
 - Resolver consultas de itinerarios desde la memoria rápida (*Cache Hit/Miss*).
 - Invalidar o actualizar copias en memoria tras una modificación de reservas.
 
-### Capa 3: Datos
-
-**Caché en memoria**
-- Almacenar copias volátiles de itinerarios para responder lecturas en milisegundos (QA-R2).
-- Evitar consultas repetitivas a la base de datos principal.
-
-**Comunicación con almacenamiento**
+**Acceso a almacenamiento***
 - Encapsular las consultas y transacciones con la base de datos relacional.
 - Aislar a los servicios de negocio de los detalles de persistencia.
-
-**Base de datos transaccional**
-- Almacenar de forma permanente y consistente usuarios, viajes y reservas.
-- Actuar como la fuente de verdad definitiva del sistema.
 
 ---
 
 ## Vista de componentes y conectores
 
-**Usuario**
-- Consultar y gestionar sus viajes desde la web o la app móvil.
-
 **Web / Aplicación móvil**
+- Consultar y gestionar sus viajes desde la web o la app móvil.
 - Enviar peticiones REST y renderizar los datos recibidos.
 
 **API Controller**
@@ -189,13 +169,7 @@ En lugar de evaluar si un viaje debe archivarse al momento exacto en que un usua
 **Gestor de caché**
 - Interceptar lecturas para servirlas desde memoria cuando estén disponibles.
 
-**Servicio de viajes y reservas**
-- Ejecutar la lógica de negocio, persistir cambios y disparar la invalidación de caché.
-
-**Worker de archivado**
-- Proceso programado que marca viajes como archivados en la base de datos.
-
-**Capa de persistencia**
+**Repositorio / ORM **
 - Ejecutar operaciones de lectura y escritura en la base de datos relacional.
 
 **Caché en memoria**
