@@ -87,10 +87,12 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 
 # Paso 6: Vistas e instanciación de elementos y responsabilidades
 
-[Diagrama de modulos](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-modulos)  
-<img width="99" height="152" alt="Diagrama_de_modulos_iteracion_1" src="https://github.com/user-attachments/assets/06e6493d-1eae-4426-8af8-1f6174211439" />  
-
 ## Asignación de responsabilidades
+
+### Diagrama de modulos
+
+[Diagrama de modulos](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-modulos)  
+<img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/d4997be6-3421-4f16-b5d3-0b430b01e7e0" />  
 
 ### Capa 1: Cliente
 
@@ -167,10 +169,10 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 - Facilitar la obtención de información sobre reservas a partir de los correos electrónicos.
 - Permitir las interacciones previstas con las agencias de viajes y las redes sociales.
 
----
+### Diagrama de componentes y conectores
 
-[Diagrama de componentes y conectores](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)
-<img width="99" height="152" alt="image" src="https://github.com/user-attachments/assets/cb0ce4c4-bb33-4d74-9919-dd63876df5f1" />
+[Diagrama de componentes y conectores](https://github.com/martinjueguen/Ingenieria-Software/wiki/ADD-%E2%80%90-Iteraci%C3%B3n-1-%E2%80%90-Digramas#diagrama-de-componentes-y-conectores)  
+<img width="611" height="1634" alt="image" src="https://github.com/user-attachments/assets/d0bafa80-2d2f-4447-bb4c-edd1911d5eed" />  
 
 **Usuario**
 - Interactuar con Trotamundos a través de la interfaz web o la aplicación móvil.
