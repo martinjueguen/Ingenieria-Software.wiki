@@ -124,5 +124,4 @@ Las decisiones de diseño consideradas y adoptadas durante esta iteración se re
 | **Separar los textos y las configuraciones regionales de la lógica de la aplicación.** | Facilita incorporar nuevos idiomas y adaptar la aplicación a diferentes regiones sin modificar de manera general la lógica de negocio. |
 | **Permitir el acceso al GPS desde la aplicación móvil.** | Habilita funcionalidades basadas en la ubicación del usuario, respetando los permisos otorgados y las capacidades del dispositivo. |
 
-El diseño detallado de los mecanismos de propagación de actualizaciones y del manejo de fallos de proveedores externos lo abordaremos en la iteración 3.
 
