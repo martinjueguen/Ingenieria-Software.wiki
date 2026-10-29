@@ -222,5 +222,21 @@ En esta iteración se refinan la capa de integración externa, el bus de eventos
 | **Reintentos programados** | Reencolar solicitudes fallidas aplicando retroceso exponencial tras errores de APIs externas. |
 
 ---
+
+## Diagrama de Secuencia
+
+(link va aca)
+
+1. **Sondeo seguro y autorización mínima (Pasos 1 a 4):**  
+   El *Servicio de Escaneo* consulta las credenciales del usuario almacenadas de forma cifrada en reposo (*Encrypt data*) y utiliza un token  con alcance restringido a solo lectura (*Limit access*).
+2. **Filtrado previo por lista blanca (Pasos 5 a 7):**  
+   Antes de leer el cuerpo del mensaje, se comprueba el remitente contra la lista blanca del usuario (*Authorize actors*). Si el correo no proviene de un proveedor habilitado, es descartado inmediatamente, asegurando que el sistema jamás examine correspondencia personal.
+3. **Encolamiento y desacoplamiento (Pasos 8 y 9):**  
+   Los correos válidos son publicados en la cola del bus de eventos (*Queue requests*), liberando al servicio de escaneo y evitando que el tiempo de extracción bloquee la ingesta.
+4. **Extracción concurrente y normalización (Pasos 10 a 12):**  
+   Un trabajador disponible del grupo de procesamiento concurrente (*Introduce concurrency*) toma el mensaje de la cola, extrae las fechas, destinos y códigos de confirmación, y los traduce al modelo canónico común (*Use an intermediary*).
+5. **Persistencia e invalidación de caché (Pasos 13 a 17):**  
+   El *Servicio de Reservas* guarda los datos de forma consistente en la base de datos e inmediatamente invalida la caché en memoria (*Maintain multiple copies of data*). De este modo, la próxima vez que el usuario abra la aplicación, la reserva ya estará visible, garantizando el cumplimiento de la propagación en menos de 5 minutos.
+
 # Paso 7: Revisión de los drivers atacados y del logro del objetivo de la iteración
 
