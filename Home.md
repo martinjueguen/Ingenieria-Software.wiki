@@ -18,3 +18,15 @@ Nos encontramos en un contexto greenfield de dominio maduro, en el que considera
 [[Restricciones y Concerns]]  
 [[ArbolDeUtilidad]]
 
+# Proceso ADD
+
+* [[ADD ‐ Iteración 1]] · [[ADD ‐ Iteración 1 ‐ Digramas]]
+* [[ADD ‐ Iteración 2]] · [[ADD ‐ Iteración 2 ‐ Digramas]]
+* [[ADD ‐ Iteración 3]] · [[ADD ‐ Iteración 3 ‐ Diagramas]]
+* [[ADD ‐ Iteración 4]] · [[ADD ‐ Iteración 4 ‐ Diagramas]]
+* [[ADD ‐ Iteración 5]] · [[ADD ‐ Iteración 5 ‐ Diagramas]] (2da entrega: Sistema de Recomendación)
+
+# Decisiones de arquitectura y prototipo
+
+[[ADRs y Prototipo]]: ADRs en formato MADR, vistas implementadas, trazabilidad, contratos y código.
+
